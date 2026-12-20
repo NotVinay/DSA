@@ -1,0 +1,375 @@
+# DSA Theory & Coding Reference
+
+A complete, growing reference of every Data Structure & Algorithm topic covered in mentorship — concepts, time/space complexity tables, when to use them, common mistakes, and Python & JavaScript coding examples.
+
+## Index
+1. [Big-O Complexity](#1-big-o-complexity)
+2. [Arrays](#2-arrays)
+3. [Strings](#3-strings)
+4. [HashMap](#4-hashmap)
+5. [HashSet](#5-hashset)
+6. [Two Pointers](#6-two-pointers)
+
+---
+
+## 1. Big-O Complexity
+
+### What & Why
+**Big-O notation** measures **how the number of operations (time) or extra memory (space) grows as input size `n` grows** — independent of hardware speed. In interviews and LeetCode, a brute-force solution may pass small inputs (`n = 10`) yet hit **Time Limit Exceeded (TLE)** at `n = 10^5`. Big-O lets you predict that before coding.
+
+### The 3 Simplification Rules
+1. **Drop constants:** `O(2n) → O(n)` (two sequential loops are still linear).
+2. **Keep the dominant term:** `O(n² + n) → O(n²)`.
+3. **Different inputs get different variables:** Iterating over `m` rows and `n` columns is `O(m * n)`, **not** `O(n²)`.
+
+### Common Complexities (Fastest → Slowest)
+
+| Big-O | Name | Intuition / Example | Safe `n` in Interviews |
+| :--- | :--- | :--- | :--- |
+| `O(1)` | Constant | `arr[0]`, math formula, hash lookup | Any `n` |
+| `O(log n)` | Logarithmic | Halving search space each step (Binary Search) | `10^9+` |
+| `O(n)` | Linear | Single pass through an array of size `n` | `~10^6–10^7` |
+| `O(n log n)` | Linearithmic | Efficient sorting (`sorted()`, `.sort()`) | `~10^5–10^6` |
+| `O(n²)` | Quadratic | Nested loops checking every pair `(i, j)` | `~10^3` |
+
+### Time vs. Auxiliary Space
+- **Time Complexity:** Operations performed relative to `n`.
+- **Space Complexity (Auxiliary):** Extra memory allocated by your algorithm (new arrays, hash maps, recursion stack), usually excluding the input itself.
+
+### When to Use Constraints as Clues
+- `n <= 100` or `1,000` → Even `O(n²)` passes.
+- `n <= 10^5` → `O(n²)` will TLE (`10^10` ops); aim for `O(n)` or `O(n log n)`.
+
+### Common Mistakes
+1. Calling every nested loop `O(n²)` (`m × n` is `O(m * n)`; inner loop of constant `10` is `O(n)`).
+2. Thinking `for i` + `for j in range(i + 1, n)` is `O(n log n)` — it sums to `n(n - 1)/2`, which is **`O(n²)`**.
+3. Forgetting hidden `O(n)` operations (`x in list`, `arr.includes(x)`, `pop(0)`, string `+=` in a loop).
+
+### Coding Examples
+**Python (`O(n)` Sequential Loops vs `O(n²)` Pairs)**
+```python
+def sum_and_max(nums):
+    total = 0                  # O(1) space
+    for num in nums:           # O(n)
+        total += num
+    max_val = nums[0]
+    for num in nums:           # O(n)
+        if num > max_val:
+            max_val = num
+    return total, max_val      # O(n + n) = O(n) time
+
+def has_duplicate_brute(nums):
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):   # n*(n-1)/2 -> O(n²)
+            if nums[i] == nums[j]:
+                return True
+    return False
+```
+
+**JavaScript**
+```javascript
+function sumAndMax(nums) {
+  let total = 0;
+  for (const num of nums) total += num;
+  let maxVal = nums[0];
+  for (const num of nums) {
+    if (num > maxVal) maxVal = num;
+  }
+  return [total, maxVal]; // O(n) time, O(1) space
+}
+```
+
+---
+
+## 2. Arrays
+
+### What & Why
+An array stores elements **contiguously** in memory, giving instant **`O(1)`** index access (`start + i * size`). Both Python `list` and JavaScript `Array` are dynamic arrays that resize automatically. The trade-off: inserting or deleting at the front/middle shifts all following elements (`O(n)`).
+
+### Operation Complexities
+
+| Operation | Python | JavaScript | Time |
+| :--- | :--- | :--- | :--- |
+| Read / write by index | `arr[i]` | `arr[i]` | `O(1)` |
+| Append / pop at end | `arr.append(x)` / `arr.pop()` | `arr.push(x)` / `arr.pop()` | `O(1)` amortized |
+| Insert / delete at front/middle | `insert(0, x)` / `pop(0)` / `remove(x)` | `unshift(x)` / `shift()` / `splice(i, 1)` | **`O(n)`** |
+| Search (unsorted) | `x in arr` | `arr.includes(x)` | **`O(n)`** |
+| Slice of length `k` | `arr[l:r]` | `arr.slice(l, r)` | **`O(k)`** *(time & space)* |
+
+### When to Use & Common Patterns
+- **In-Place Read/Write Pointer:** Overwrite valid items at `write` (`write <= read`) to modify in `O(1)` extra space.
+- **One-Pass Running State:** Track `min_so_far`, `max_so_far`, or running sum in one scan (`O(n)` time, `O(1)` space).
+- **Working Backwards:** Fill from `len - 1` down to `0` when writing from the front would overwrite unread data.
+
+### Common Mistakes
+1. Calling `pop(0)`, `remove(x)`, or `shift()` inside a loop → **`O(n²)`** shifting!
+2. Mutating an array while iterating over it (skips elements).
+3. Slicing `nums[1:]` inside a loop → allocates `O(n)` memory per step.
+4. Initializing `max_val = 0` when negatives exist → use `float("-inf")` or `nums[0]`.
+
+### Coding Examples
+**Python**
+```python
+def remove_element(nums, target):
+    write = 0
+    for read in range(len(nums)):
+        if nums[read] != target:
+            nums[write] = nums[read]
+            write += 1
+    return write
+
+# Useful Python array idioms:
+# nums[-1]           -> last element
+# nums[:]            -> shallow copy O(n)
+# a, b = b, a        -> swap without temp var
+# for i, v in enumerate(nums)
+```
+
+**JavaScript**
+```javascript
+function removeElement(nums, target) {
+  let write = 0;
+  for (let read = 0; read < nums.length; read++) {
+    if (nums[read] !== target) {
+      nums[write] = nums[read];
+      write++;
+    }
+  }
+  return write;
+}
+```
+
+---
+
+## 3. Strings
+
+### What & Why
+Think of a string as an **immutable** array of characters. In both Python and JavaScript, you can read `s[i]` in **`O(1)`**, but you **cannot** modify `s[0] = 'x'`. Any operation that builds or modifies a string allocates a new string in memory.
+
+### Operation Complexities
+
+| Operation | Python | JavaScript | Time | Extra Space |
+| :--- | :--- | :--- | :--- | :--- |
+| Index read / length | `s[i]` / `len(s)` | `s[i]` / `s.length` | `O(1)` | `O(1)` |
+| Slice of length `k` | `s[l:r]` | `s.slice(l, r)` | `O(k)` | `O(k)` |
+| Concatenate in loop (`+=`) | `s += ch` | `s += ch` | **`O(n²)` total** | `O(n)` |
+| Build via list + join | `"".join(chars)` | `chars.join("")` | **`O(n)` total** | `O(n)` |
+| ASCII code | `ord(ch)` | `ch.charCodeAt(0)` | `O(1)` | `O(1)` |
+
+### When to Use & Common Patterns
+- **List + `"".join(chars)`:** Build strings in `O(n)` instead of repeated `+=`.
+- **`list(s)` for in-place swaps:** Convert to mutable list (`O(n)` space), edit, and join back. (Never use `list(s)` or `s[::-1]` when only *reading* — use `s[i]` or `reversed(s)` for `O(1)` space!)
+- **Fixed 26-letter array:** `[0] * 26` with `ord(ch) - ord("a")` uses `O(1)` space for `'a'`–`'z'`.
+- **Reverse / Opposite-End Scan:** Read directly via indices or `reversed(s)` (`O(1)` space) and normalize per char (`s[i].lower()`).
+
+### Common Mistakes
+1. String concatenation `res += ch` inside a loop (`O(n²)`).
+2. Calling `list(s)` or `s.lower()` on the whole string when `O(1)` space is wanted (use `s[i].lower()` per character).
+3. Forgetting non-alphanumeric chars (`isalnum()` vs `isalpha()`), empty strings `""`, or trailing spaces.
+
+### Coding Examples
+**Python**
+```python
+def keep_alnum_lower(s):
+    chars = []
+    for ch in s:
+        if ch.isalnum():
+            chars.append(ch.lower())
+    return "".join(chars)              # O(n) time & space
+
+def count_lowercase_letters(s):
+    counts = [0] * 26                  # O(1) space
+    base = ord("a")
+    for ch in s:
+        counts[ord(ch) - base] += 1
+    return counts
+```
+
+**JavaScript**
+```javascript
+function keepAlnumLower(s) {
+  const chars = [];
+  for (const ch of s) {
+    if (/[a-zA-Z0-9]/.test(ch)) chars.push(ch.toLowerCase());
+  }
+  return chars.join("");
+}
+```
+
+---
+
+## 4. HashMap
+
+### What & Why
+A HashMap (`dict` in Python, `Map` in JS) maps **keys → values** via a hash function so lookup, insert, and delete take **`O(1)` average time**. It trades `O(n)` extra space to eliminate `O(n²)` nested searches.
+
+### Operation Complexities
+
+| Operation | Python (`dict`) | JavaScript (`Map`) | Average Time | Worst Case |
+| :--- | :--- | :--- | :--- | :--- |
+| Insert / Update | `d[k] = v` | `m.set(k, v)` | `O(1)` | `O(n)` |
+| Lookup by key | `k in d`, `d.get(k)` | `m.has(k)`, `m.get(k)` | `O(1)` | `O(n)` |
+| Delete by key | `del d[k]` / `d.pop(k)` | `m.delete(k)` | `O(1)` | `O(n)` |
+| Search by **value** | `v in d.values()` | iterate `.values()` | **`O(n)`** | `O(n)` |
+
+- **Space Complexity:** **`O(n)`** for `n` distinct keys.
+
+### When to Use (`dict` vs `[0] * 26`) & Common Patterns
+- Use `[0] * 26` only for small, fixed, contiguous ranges (`'a'`–`'z'`). Use `dict` for arbitrary ints, negatives, Unicode, or `tuple` keys.
+- **Frequency Counter:** `freq[x] = freq.get(x, 0) + 1`.
+- **Complement / Seen-Index Lookup:** Check `if need in seen:` **before** inserting `seen[x] = i`.
+- **Canonical Key Grouping:** Group equivalent items under a hashable key (`tuple(counts)` for `O(n * m)`, or `"".join(sorted(s))` for `O(n * m log m)`).
+
+### Common Mistakes
+1. `KeyError` from `counts[x] += 1` without initializing → use `.get(x, 0)`.
+2. Using mutable `list` as a dict key (`TypeError: unhashable type: 'list'`) → convert to **`tuple`**.
+3. Checking `need in seen` *after* inserting `seen[x] = i` (causes self-pairing when `need == x`).
+4. Returning `d.values()` directly in Python 3 (returns `dict_values`, wrap in `list(d.values())`).
+5. Assuming `v in d.values()` is `O(1)` (it is `O(n)`!).
+
+### Coding Examples
+**Python**
+```python
+def char_frequencies(s):
+    freq = {}
+    for ch in s:
+        freq[ch] = freq.get(ch, 0) + 1
+    return freq
+
+def contains_nearby_duplicate(nums, k):
+    last_seen = {}
+    for i, num in enumerate(nums):
+        if num in last_seen and i - last_seen[num] <= k:
+            return True
+        last_seen[num] = i
+    return False
+```
+
+**JavaScript**
+```javascript
+function charFrequencies(s) {
+  const freq = new Map();
+  for (const ch of s) {
+    freq.set(ch, (freq.get(ch) ?? 0) + 1);
+  }
+  return freq;
+}
+```
+
+---
+
+## 5. HashSet
+
+### What & Why
+A HashSet (`set` in Python, `Set` in JS) is like a HashMap with **keys only and no values**. It stores **unique** hashable items and supports **`O(1)` average** membership checks (`x in s`), additions, and deletions.
+
+### Operation Complexities
+
+| Operation | Python (`set`) | JavaScript (`Set`) | Average Time | Worst Case |
+| :--- | :--- | :--- | :--- | :--- |
+| Add | `s.add(x)` | `s.add(x)` | `O(1)` | `O(n)` |
+| Membership check | `x in s` | `s.has(x)` | `O(1)` | `O(n)` |
+| Safe / strict delete | `s.discard(x)` / `s.remove(x)` | `s.delete(x)` | `O(1)` | `O(n)` |
+| Build from array (`n`) | `set(nums)` | `new Set(nums)` | `O(n)` | `O(n)` |
+| Intersection / Diff / Union | `a & b`, `a - b`, `a \| b` | loop + `.has()` | `O(min(m,n))` / `O(m+n)` | — |
+
+- **Space Complexity:** **`O(n)`** worst case.
+
+### When to Use (`set` vs `dict`) & Common Patterns
+- Choose **`set`** when you only ask *"Have I seen `X`?"*, *"Are there duplicates?"*, or *"What are the unique items?"* (no counts/indices needed).
+- **Seen-So-Far Duplicate Check:** Early exit on `if x in seen: return True`.
+- **Fast Membership / Intersection:** Convert the smaller collection to a `set` (`O(min(m, n))` space) to avoid `O(n * m)` nested list checks.
+- **Sequence-Start Detection:** Store all items in `num_set` and only expand streaks from `num` when `num - 1 not in num_set` (`O(n)` amortized).
+
+### Common Mistakes
+1. Writing `seen = {}` for an empty set — `{}` is an empty **`dict`**! Always use **`set()`**.
+2. Calling `s.remove(x)` when `x` may be absent (`KeyError`) — use `s.discard(x)` when safe ignore is desired.
+3. Indexing `s[0]` (sets are unordered → `TypeError`).
+4. Mutating a `for`-loop variable inside an inner `while` loop (`curr = num` is cleaner).
+
+### Coding Examples
+**Python**
+```python
+seen = set()                  # Empty set (NOT {})
+seen.add(10)
+seen.discard(99)              # Safe if 99 is missing
+
+def count_allowed(items, allowed):
+    allowed_set = set(allowed)        # O(m)
+    return sum(1 for x in items if x in allowed_set)  # O(n + m)
+```
+
+**JavaScript**
+```javascript
+function countAllowed(items, allowed) {
+  const allowedSet = new Set(allowed);
+  let count = 0;
+  for (const x of items) {
+    if (allowedSet.has(x)) count++;
+  }
+  return count;
+}
+```
+
+---
+
+## 6. Two Pointers
+
+### What & Why
+Two Pointers places two indices (`left`/`right` or `slow`/`fast`) to traverse an array in **one pass** instead of `O(n²)` nested loops, achieving **`O(n)` time** and **`O(1)` extra space**.
+- **Opposite-Direction (Converging):** Start at `left = 0, right = n - 1` and move inward. On sorted arrays or monotonic geometry, every step safely eliminates an entire set of pairs in `O(1)`.
+- **Same-Direction (Slow / Fast):** `fast` scans ahead while `slow` marks the write/partition boundary.
+
+### Time & Space Complexity
+- **Time Complexity:** **`O(n)`** (pointers cover at most `n` total steps before meeting). If sorting is required first: `O(n log n)`.
+- **Space Complexity:** **`O(1)`** extra space.
+
+### When to Use
+- **Sorted array** + target pair/triplet (`Two Sum II`, `3Sum`) — saves `O(n)` HashMap space!
+- **Symmetry / both-ends comparisons** (`Valid Palindrome`, `Squares of a Sorted Array`).
+- **Maximizing/minimizing area or span** between two boundaries (`Container With Most Water`) — works even on an **unsorted** array because the **x-axis indices `(right - left)` are sorted**, and eliminating the shorter/bottleneck wall guarantees you never miss a better pair!
+- **In-place partitioning / compaction** (`Move Zeroes`, `Remove Duplicates`).
+
+### Common Mistakes
+1. Using `while left <= right:` when two **distinct** indices are required (`left == right` would pair an element with itself!).
+2. Applying converging sum pointers to an **unsorted** array without sorting first.
+3. Moving both pointers when only one side can be safely eliminated.
+
+### Coding Examples
+**Python**
+```python
+def has_pair_sum(nums, target):       # nums MUST be sorted
+    left, right = 0, len(nums) - 1
+    while left < right:
+        curr = nums[left] + nums[right]
+        if curr == target:
+            return True
+        elif curr < target:
+            left += 1
+        else:
+            right -= 1
+    return False
+
+def partition_evens(nums):
+    slow = 0
+    for fast in range(len(nums)):
+        if nums[fast] % 2 == 0:
+            nums[slow], nums[fast] = nums[fast], nums[slow]
+            slow += 1
+    return nums
+```
+
+**JavaScript**
+```javascript
+function hasPairSum(nums, target) {
+  let left = 0, right = nums.length - 1;
+  while (left < right) {
+    const curr = nums[left] + nums[right];
+    if (curr === target) return true;
+    if (curr < target) left++;
+    else right--;
+  }
+  return false;
+}
+```

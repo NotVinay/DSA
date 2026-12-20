@@ -1,0 +1,544 @@
+# DSA Pattern Recognition Playbook
+
+A living revision sheet of every interview pattern covered in mentorship — **Signal → Mental Model → Solved & Similar Problems**.
+
+## Quick Clue → Pattern Cheat Sheet
+
+| Problem Clue / Signal | Likely Pattern |
+| :--- | :--- |
+| Compare every element against a global max, min, or total | Two-Pass Linear Scan |
+| 2D grid where each row/col is an independent group to summarize | 2D Grid Traversal |
+| Count matching pairs `(i, j)` (`i < j`) where only value equality matters | HashMap Frequency + Pair Counting |
+| Modify array in-place (`O(1)` space), keep relative order, filter/move elements | In-Place Read/Write Pointer |
+| Best `(i, j)` pair with `i < j` maximizing/minimizing a difference | One-Pass Running Min/Max (Prefix State) |
+| Merge/fill into an array in-place where front writes would overwrite unread data | Reverse In-Place Fill (Work Backwards) |
+| Answer depends on the end of a string/array (e.g. last word, trailing zeros/spaces) | Reverse Scan (`O(1)` Space) |
+| Check palindrome / symmetry while skipping invalid characters (`O(1)` space) | Opposite-End Scan (`O(1)` Space) |
+| Find shared prefix/alignment across a list of `m` strings | Vertical (Column-by-Column) String Scan |
+| Find a pair summing/matching a target (`target - x`) in unsorted data | HashMap Complement / Seen-Index Lookup |
+| Compare two strings/arrays for identical multiset of elements (anagrams, permutations) | HashMap Frequency Balance (+1 / -1) |
+| Group items that are equivalent under reordering/transformation (e.g. anagrams) | Canonical Key HashMap Grouping |
+| Check if any duplicates exist / "have I seen this before?" | HashSet Seen-Element Detection |
+| Find unique overlap / difference between two unsorted collections | HashSet Lookup & Set Intersection |
+| Find longest consecutive run in `O(n)` from unsorted numbers | HashSet Sequence-Start Detection |
+| Sorted array with negatives/symmetry where largest values sit at both ends | Opposite-End Two Pointers + Reverse Fill |
+| **Sorted** array asking for pair/triplet summing to target in `O(1)` space | Converging Two Pointers (Sorted Sum) |
+| Optimize `width * bottleneck` between two boundaries `(i, j)` in an unsorted array | Greedy Converging Two Pointers |
+
+---
+
+## Covered Patterns
+
+### 1. Two-Pass Linear Scan (Precompute Global Stat → Evaluate)
+- **Topic:** Big-O Complexity / Arrays
+- **Signal:** You need to check or transform every element against a global property of the entire array (max, min, total sum, average).
+- **Mental Model:** *"Do one `O(n)` pass to learn the global fact I need, and a second `O(n)` pass to compute the answer — `O(2n)` is still `O(n)` and beats complex single-pass logic."*
+- **Problems Solved:**
+  - *Kids With the Greatest Number of Candies* (LeetCode 1431 — Easy)
+- **Similar Problems:**
+  - *Running Sum of 1d Array* (LeetCode 1480)
+  - *Find Pivot Index* (LeetCode 724)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+global_stat = compute_stat(arr)   # Pass 1: O(n)
+res = []
+for x in arr:                     # Pass 2: O(n)
+    res.append(evaluate(x, global_stat))
+```
+
+</details>
+
+---
+
+### 2. 2D Grid Row / Column Aggregation (Matrix Traversal)
+- **Topic:** Big-O Complexity / Arrays
+- **Signal:** Input is an `m × n` 2D grid where each row (or column) represents an independent group to sum, count, or maximize.
+- **Mental Model:** *"Outer loop picks the group (`m`), inner loop aggregates (`n`) with a reset accumulator, and an outer variable tracks the global best → `O(m * n)` time (not `O(n²)`!), `O(1)` space."*
+- **Problems Solved:**
+  - *Richest Customer Wealth* (LeetCode 1672 — Easy)
+- **Similar Problems:**
+  - *Matrix Diagonal Sum* (LeetCode 1572)
+  - *Row With Maximum Ones* (LeetCode 2643)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+best = float("-inf")
+for row in grid:                  # m rows
+    row_agg = 0
+    for val in row:               # n cols -> O(m * n)
+        row_agg += val
+    best = max(best, row_agg)
+```
+
+</details>
+
+---
+
+### 3. HashMap Frequency Counting + Pair Counting
+- **Topic:** Big-O Complexity / HashMap
+- **Signal:** Counting valid pairs `(i, j)` with `i < j` where `nums[i] == nums[j]` (order/distance doesn't matter, only equality).
+- **Mental Model:** *"Checking every `(i, j)` pair is `O(n²)`. Count frequencies in a HashMap in `O(n)` instead, then use `k * (k - 1) // 2` (or add the seen count on the fly in one pass)."*
+- **Watch Out:** Use integer division `//` (not `/`) in Python 3 so the result stays an `int`.
+- **Problems Solved:**
+  - *Number of Good Pairs* (LeetCode 1512 — Easy)
+- **Similar Problems:**
+  - *Contains Duplicate* (LeetCode 217)
+  - *Two Sum* (LeetCode 1)
+  - *Number of Pairs of Interchangeable Rectangles* (LeetCode 2001)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+counts = {}
+for x in arr:                     # O(n)
+    counts[x] = counts.get(x, 0) + 1
+
+# Pairs from a group of size k: k * (k - 1) // 2
+```
+
+</details>
+
+---
+
+### 4. In-Place Read/Write Pointer (Array Compaction)
+- **Topic:** Arrays
+- **Signal:** *"Modify in-place"*, *"O(1) extra space"*, *"keep relative order while removing, deduplicating, or moving certain elements"*.
+- **Mental Model:** *"Keep a `write` pointer for the next clean slot and a `read` pointer scanning forward (`write <= read` so unread items are never overwritten). Avoid `pop(i)`/`remove()` inside loops, which silently causes `O(n²)` shifting."*
+- **Problems Solved:**
+  - *Move Zeroes* (LeetCode 283 — Easy)
+  - *Remove Duplicates from Sorted Array* (LeetCode 26 — Easy)
+- **Similar Problems:**
+  - *Remove Element* (LeetCode 27)
+  - *Remove Duplicates from Sorted Array II* (LeetCode 80)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+write = 0
+for read in range(len(arr)):      # Invariant: write <= read
+    if should_keep(arr[read]):
+        arr[write] = arr[read]
+        write += 1
+```
+
+</details>
+
+---
+
+### 5. One-Pass Running Minimum / Maximum (Prefix State)
+- **Topic:** Arrays
+- **Signal:** Find the best `(i, j)` pair with `i < j` maximizing or minimizing a gap/difference (`arr[j] - arr[i]`).
+- **Mental Model:** *"Fix `j` (today) as the right endpoint while scanning left-to-right, and remember only the single best `i < j` state seen so far (`min_so_far` or `max_so_far`). That removes the inner loop (`O(n²)` → `O(n)`)."*
+- **Watch Out:** Initialize with `float("inf")` / `float("-inf")` rather than `0` when negative values are possible.
+- **Problems Solved:**
+  - *Best Time to Buy and Sell Stock* (LeetCode 121 — Easy)
+- **Similar Problems:**
+  - *Maximum Difference Between Increasing Elements* (LeetCode 2016)
+  - *Maximum Subarray* (LeetCode 53)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+best_prefix = float("inf")        # or float("-inf")
+best_ans = 0
+for x in arr:
+    best_prefix = min(best_prefix, x)
+    best_ans = max(best_ans, x - best_prefix)
+```
+
+</details>
+
+---
+
+### 6. Reverse In-Place Fill (Working Backwards)
+- **Topic:** Arrays
+- **Signal:** Modify an array in-place (`O(1)` space) where empty/buffer slots sit at the **end**, or writing from index `0` would overwrite unread elements.
+- **Mental Model:** *"If filling left-to-right destroys values I still need to read, fill from the back (`m + n - 1` down to `0`) picking the largest remaining element at each step. Stop early once the second source is exhausted."*
+- **Problems Solved:**
+  - *Merge Sorted Array* (LeetCode 88 — Easy)
+- **Similar Problems:**
+  - *Squares of a Sorted Array* (LeetCode 977 — fill largest squares from the back!)
+  - *Duplicate Zeros* (LeetCode 1089 — two-pass backwards fill)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+p1, p2, write = m - 1, n - 1, m + n - 1
+while p2 >= 0:
+    if p1 >= 0 and arr1[p1] >= arr2[p2]:
+        arr1[write] = arr1[p1]
+        p1 -= 1
+    else:
+        arr1[write] = arr2[p2]
+        p2 -= 1
+    write -= 1
+```
+
+</details>
+
+---
+
+### 7. Reverse Scan (`O(1)` Space)
+- **Topic:** Strings / Arrays
+- **Signal:** The target (last word, trailing pattern, right-side boundary) sits at the **end** of a string or array, or scanning left-to-right would require `.split()` / extra copies.
+- **Mental Model:** *"Iterate directly from `len(s) - 1` down to `0` (or `reversed(s)` — lazy iterator, no copy!) and return/break as soon as the end section is processed."*
+- **Watch Out:** Avoid `list(s)` or `s[::-1]` when you only need to **read** characters — both allocate `O(n)` extra space!
+- **Problems Solved:**
+  - *Length of Last Word* (LeetCode 58 — Easy)
+- **Similar Problems:**
+  - *Backspace String Compare* (LeetCode 844 — reverse scan handles `#` in `O(1)` space!)
+  - *Add Binary* (LeetCode 67 — add digits right-to-left)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+count = 0
+for ch in reversed(s):          # O(1) space iterator (or range(len(s) - 1, -1, -1))
+    if should_skip(ch):
+        if count > 0:
+            break
+        continue
+    count += 1
+```
+
+</details>
+
+---
+
+### 8. Opposite-End Scan (`O(1)` Space)
+- **Topic:** Strings / Two Pointers
+- **Signal:** Check symmetry / palindrome, or pair elements from both ends without allocating a reversed copy.
+- **Mental Model:** *"Place `left = 0` and `right = len(s) - 1`. While `left < right`, skip invalid characters one side at a time, then compare `s[left]` vs `s[right]` and move inward."*
+- **Watch Out:** Calling `s.lower()` on the whole string creates an `O(n)` copy; call `.lower()` per character (`s[left].lower()`) to stay `O(1)` space!
+- **Problems Solved:**
+  - *Valid Palindrome* (LeetCode 125 — Easy)
+- **Similar Problems:**
+  - *Valid Palindrome II* (LeetCode 680 — allow at most 1 deletion!)
+  - *Reverse Only Letters* (LeetCode 917 — skip non-letters, swap letters)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+left, right = 0, len(s) - 1
+while left < right:
+    if not is_valid(s[left]):
+        left += 1
+        continue
+    if not is_valid(s[right]):
+        right -= 1
+        continue
+    if normalize(s[left]) != normalize(s[right]):
+        return False
+    left += 1
+    right -= 1
+return True
+```
+
+</details>
+
+---
+
+### 9. Vertical (Column-by-Column) String Scan
+- **Topic:** Strings
+- **Signal:** Compare corresponding index `i` across `m` strings simultaneously (e.g., common prefix, column alignment).
+- **Mental Model:** *"Iterate column index `i` across the first string `strs[0]`. For every other string `s`, if `i == len(s)` (shorter string ended) or `s[i] != strs[0][i]`, stop immediately and slice `strs[0][:i]`."*
+- **Watch Out:** Always guard against strings shorter than `strs[0]` (`i == len(s)` or precompute `min_len`).
+- **Problems Solved:**
+  - *Longest Common Prefix* (LeetCode 14 — Easy)
+- **Similar Problems:**
+  - *Longest Common Suffix / Word Pattern matching*
+  - *Delete Columns to Make Sorted* (LeetCode 944 — exact same column-by-column scan!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+for i in range(len(strs[0])):
+    ch = strs[0][i]
+    for s in strs[1:]:
+        if i == len(s) or s[i] != ch:
+            return strs[0][:i]
+return strs[0]
+```
+
+</details>
+
+---
+
+### 10. HashMap Complement / Seen-Index Lookup
+- **Topic:** HashMap
+- **Signal:** Unsorted array where you need two elements/indices satisfying a relation like `a + b == target` (`b = target - a`) or `a - b == k`.
+- **Mental Model:** *"Scan left-to-right storing `value → index` in `seen`. At each element `x`, compute the exact partner `need` you're looking for and check `if need in seen:` **before** inserting `seen[x] = i`."*
+- **Watch Out:** Always check `need in seen` *before* writing `seen[x] = i` so an element never pairs with itself (`target = 6, x = 3`).
+- **Problems Solved:**
+  - *Two Sum* (LeetCode 1 — Easy)
+- **Similar Problems:**
+  - *Contains Duplicate II* (LeetCode 219 — store latest index `seen[x] = i`)
+  - *Subarray Sum Equals K* (LeetCode 560 — complement lookup on prefix sums!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+seen = {}
+for i, x in enumerate(nums):
+    need = target - x
+    if need in seen:                # Check BEFORE inserting
+        return [seen[need], i]
+    seen[x] = i
+```
+
+</details>
+
+---
+
+### 11. HashMap Frequency Balance (`+1 / -1`)
+- **Topic:** HashMap
+- **Signal:** *"Is B an anagram / permutation / rearrangement of A?"* or *"can A be built from characters in B?"*
+- **Mental Model:** *"Check `len(s) == len(t)` first when exact match is required. Use **one** HashMap: `+1` for every item in `s`, `-1` for every item in `t`. Return `False` immediately if any count drops below `0` (or verify all counts end at `0`)."*
+- **Watch Out:** For lowercase `'a'`–`'z'` only, `[0] * 26` works too; for general **Unicode**, use a `dict`.
+- **Problems Solved:**
+  - *Valid Anagram* (LeetCode 242 — Easy)
+- **Similar Problems:**
+  - *Ransom Note* (LeetCode 383 — subset check: counts can stay `>= 0`)
+  - *Find the Difference* (LeetCode 389)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+if len(s) != len(t):
+    return False
+
+counts = {}
+for ch in s:
+    counts[ch] = counts.get(ch, 0) + 1
+for ch in t:
+    if counts.get(ch, 0) == 0:
+        return False
+    counts[ch] -= 1
+return True
+```
+
+</details>
+
+---
+
+### 12. Canonical Key HashMap Grouping
+- **Topic:** HashMap
+- **Signal:** *"Group equivalent items together"* (e.g., anagrams, shifted strings, isomorphic structures) where items look different raw but share a normalized signature.
+- **Mental Model:** *"Compute a **hashable canonical key** (`tuple` of 26 counts for `O(n * m)`, or `"".join(sorted(s))` for `O(n * m log m)`) for each item, then append the original item to `groups[key]`."*
+- **Watch Out:** Convert mutable `list` keys to `tuple` before using as a `dict` key, and use `list(groups.values())` in Python 3!
+- **Problems Solved:**
+  - *Group Anagrams* (LeetCode 49 — Medium)
+- **Similar Problems:**
+  - *Sort Characters By Frequency* (LeetCode 451)
+  - *Group Shifted Strings* (LeetCode 249)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+groups = {}
+for s in strs:
+    counts = [0] * 26
+    for ch in s:
+        counts[ord(ch) - ord("a")] += 1
+    key = tuple(counts)                 # O(m + 26) -> O(m); or "".join(sorted(s))
+    if key not in groups:
+        groups[key] = []
+    groups[key].append(s)
+return list(groups.values())
+```
+
+</details>
+
+---
+
+### 13. HashSet Seen-Element / Duplicate Detection
+- **Topic:** HashSet
+- **Signal:** *"Does any value appear twice?"*, *"check if already seen"*, or *"find first duplicate"* (counts/indices not needed).
+- **Mental Model:** *"Keep `seen = set()`. For each item, check `if x in seen:` in `O(1)` average time before `seen.add(x)`. Prefer the loop over `len(set(arr)) != len(arr)` when early exit can save time and memory."*
+- **Watch Out:** Never initialize with `{}` (that's a `dict`) — always use `set()`.
+- **Problems Solved:**
+  - *Contains Duplicate* (LeetCode 217 — Easy)
+- **Similar Problems:**
+  - *Happy Number* (LeetCode 202 — detect cycles using `seen = set()`)
+  - *Check if N and Its Double Exist* (LeetCode 1346)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+seen = set()
+for x in arr:
+    if x in seen:
+        return True
+    seen.add(x)
+return False
+```
+
+</details>
+
+---
+
+### 14. HashSet Lookup & Set Intersection
+- **Topic:** HashSet
+- **Signal:** Find unique common elements, missing elements, or membership between two unsorted collections.
+- **Mental Model:** *"Convert one collection to a `set` (ideally the **smaller** one for `O(min(m, n))` space) so every lookup from the other array is `O(1)` average (`O(m + n)` total instead of `O(m * n)`). Or use `set(a) & set(b)` when both fit in memory."*
+- **Problems Solved:**
+  - *Intersection of Two Arrays* (LeetCode 349 — Easy)
+- **Similar Problems:**
+  - *Find the Difference of Two Arrays* (LeetCode 2215 — `set(a) - set(b)`)
+  - *Missing Number* (LeetCode 268)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+# Memory-friendly O(min(m, n)) space version:
+if len(nums1) > len(nums2):
+    nums1, nums2 = nums2, nums1
+
+lookup = set(nums1)
+res = []
+for x in nums2:
+    if x in lookup:
+        res.append(x)
+        lookup.remove(x)            # Avoid duplicate results
+return res
+```
+
+</details>
+
+---
+
+### 15. HashSet Sequence-Start Detection
+- **Topic:** HashSet
+- **Signal:** Unsorted array asking for the longest consecutive sequence/chain in **`O(n)` time** (so `O(n log n)` sorting is too slow).
+- **Mental Model:** *"Put all numbers into `num_set = set(nums)` and iterate over `num_set` (deduplicated!). Only start counting forward when `num - 1 not in num_set` — meaning `num` is the **true start** of a streak. Each element is visited at most twice total → `O(n)` time."*
+- **Watch Out:** Don't mutate the `for`-loop variable inside the `while` loop; use `length = 1` or `curr = num` to keep loop state clean.
+- **Problems Solved:**
+  - *Longest Consecutive Sequence* (LeetCode 128 — Medium)
+- **Similar Problems:**
+  - *Consecutive Characters* (LeetCode 1446 — linear streak tracking)
+  - *Longest Mountain in Array* (LeetCode 845 — peak/start boundary detection)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+num_set = set(nums)
+best = 0
+for num in num_set:
+    if num - 1 not in num_set:          # Only start at sequence beginnings!
+        length = 1
+        while num + length in num_set:
+            length += 1
+        best = max(best, length)
+return best
+```
+
+</details>
+
+---
+
+### 16. Opposite-End Two Pointers + Reverse Fill
+- **Topic:** Two Pointers
+- **Signal:** Sorted array (often with negative numbers) transformed by a U-shaped / symmetric function (like squaring) so the **largest** output values are always at `left` or `right`.
+- **Mental Model:** *"Use `left = 0`, `right = n - 1`, and fill `res` from `n - 1` down to `0` (`while left <= right:` so the final middle element is written too!). Each step picks whichever outer extreme produces the larger result."*
+- **Watch Out:** Use `left <= right` (inclusive) when every single element must be placed into `res`, unlike pair problems where `left < right` prevents self-pairing.
+- **Problems Solved:**
+  - *Squares of a Sorted Array* (LeetCode 977 — Easy)
+- **Similar Problems:**
+  - *Sort Transformed Array* (LeetCode 360 — quadratic `ax² + bx + c` on sorted array!)
+  - *Merge Sorted Array* (LeetCode 88 — related reverse-fill mechanic)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+left, right = 0, len(nums) - 1
+res = [0] * len(nums)
+for write in range(len(nums) - 1, -1, -1):
+    if score(nums[left]) >= score(nums[right]):
+        res[write] = score(nums[left])
+        left += 1
+    else:
+        res[write] = score(nums[right])
+        right -= 1
+return res
+```
+
+</details>
+
+---
+
+### 17. Converging Two Pointers (Sorted Pair / Triplet Sum)
+- **Topic:** Two Pointers
+- **Signal:** **Sorted** array (or array you can sort in `O(n log n)`) asking for 2 or 3 elements that sum to a `target` using **`O(1)` extra space**.
+- **Mental Model:** *"Place `left = 0` and `right = n - 1`. While `left < right`: if `curr < target`, `left += 1` (need bigger); if `curr > target`, `right -= 1` (need smaller); else match!"*
+- **Watch Out:** Use strict `left < right` (avoid pairing an index with itself), check whether output is **1-indexed**, and for `3Sum`, sort first and skip duplicates!
+- **Problems Solved:**
+  - *Two Sum II — Input Array Is Sorted* (LeetCode 167 — Medium)
+- **Similar Problems:**
+  - *3Sum* (LeetCode 15 — fix `i`, then run Two Pointers on `i + 1 .. n - 1`)
+  - *Valid Triangle Number* (LeetCode 611)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+left, right = 0, len(nums) - 1
+while left < right:
+    curr = nums[left] + nums[right]
+    if curr == target:
+        return [left + 1, right + 1]     # Adjust 0- vs 1-indexed per problem
+    elif curr < target:
+        left += 1
+    else:
+        right -= 1
+```
+
+</details>
+
+---
+
+### 18. Greedy Converging Two Pointers (Two-Boundary Elimination)
+- **Topic:** Two Pointers
+- **Signal:** Brute force checks all `(i, j)` pairs (`O(n²)`) to maximize/minimize a value controlled by **width `(j - i)` and a limiting endpoint** (like `min(h[i], h[j])`), even when the array is **unsorted**!
+- **Mental Model:** *"Start at maximum width (`left = 0, right = n - 1`). Moving inward always shrinks width, so keeping the shorter/limiting side can never beat the current width with it. Move the limiting pointer inward to safely eliminate all its remaining pairs in `O(1)`."*
+- **Watch Out:** Use `best = 0` (when area >= 0) rather than `-inf` if `len < 2` could occur; read carefully whether the problem asks for the **area/value** or the **indices**.
+- **Problems Solved:**
+  - *Container With Most Water* (LeetCode 11 — Medium)
+- **Similar Problems:**
+  - *Trapping Rain Water* (LeetCode 42 — two-pointer max-left / max-right invariant)
+  - *Boats to Save People* (LeetCode 881 — sort + pair heaviest with lightest)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+left, right = 0, len(height) - 1
+best = 0
+while left < right:
+    best = max(best, (right - left) * min(height[left], height[right]))
+    if height[left] < height[right]:
+        left += 1                   # Left is the bottleneck; eliminate it
+    else:
+        right -= 1                  # Right is the bottleneck; eliminate it
+return best
+```
+
+</details>
