@@ -9,12 +9,12 @@
 ## Consistency Metrics
 | Metric | Value |
 | :--- | :--- |
-| Current Study Streak | 5 days |
-| Total Study Days | 5 |
-| Total Problems Attempted | 20 |
-| Total Solved Independently | 18 |
-| Total Topics Covered | 6 |
-| Last Study Date | 2026-12-19 |
+| Current Study Streak | 7 days |
+| Total Study Days | 7 |
+| Total Problems Attempted | 23 |
+| Total Solved Independently | 21 |
+| Total Topics Covered | 7 |
+| Last Study Date | 2026-12-21 |
 
 ## Topic Progress
 
@@ -26,7 +26,7 @@
 | Phase 1 | HashMap | Comfortable | 3 | 3 | 0 | 0 | High |
 | Phase 1 | HashSet | Comfortable | 3 | 3 | 0 | 0 | High |
 | Phase 2 | Two Pointers | Comfortable | 3 | 3 | 0 | 0 | Medium |
-| Phase 2 | Sliding Window | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 2 | Sliding Window | Comfortable | 3 | 3 | 0 | 0 | Medium |
 | Phase 2 | Prefix Sum | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 2 | Sorting | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 2 | Binary Search | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -73,11 +73,14 @@
 | 2026-12-19 | Two Sum II - Input Array Is Sorted | Two Pointers | Converging Sorted Pair Sum | Medium | Independent | 0 | O(n) | Clean `O(1)` space two pointers; handled 1-indexed return `[l+1, r+1]` | No |
 | 2026-12-19 | Container With Most Water | Two Pointers | Greedy Converging Two Pointers | Medium | Independent | 0 | O(n) | Built `O(n²)` & `O(n)` cleanly; clarify asked for area not indices; practice recognizing greedy elimination signal unseen | Yes |
 | 2026-12-19 | Check If a String Is a Prefix of Array | Strings | Character-Pointer Stream Match (`O(1)` Space) | Easy | Independent | 0 | O(len(s)) | Bonus independent solve; true complexity is `O(len(s))` early-exit & `O(1)` space; avoid `str` var name | No |
+| 2026-12-20 | Maximum Average Subarray I | Sliding Window | Fixed-Size Sliding Window | Easy | Independent | 0 | O(n) | Optimal `O(n)` slide + single division at end; note `nums[:k]` allocates `O(k)` slice (use `range(k)` for true `O(1)` space) | No |
+| 2026-12-21 | Contains Duplicate II | Sliding Window | Fixed Window + HashSet | Easy | Independent | 0 | O(n) | Built `O(n)` space `dict` first, then independently optimized to `O(min(n, k))` space `set` window; handles `k=0` cleanly | No |
+| 2026-12-21 | Longest Substring Without Repeating Characters | Sliding Window | Variable Window + HashSet | Medium | Independent | 0 | O(n) | Fixed `maxCount=0` for `""` from brute force review; clean `O(2n)` `set` window; practice blind pattern spotting | No |
 
 ## Spaced Revision Queue
 
 | Problem / Concept | Last Attempted | Next Review Due | Interval | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Number of Good Pairs (Pair Counting & `i < j` Big-O) | 2026-12-18 | 2026-12-25 | 1 week | Passed 3-day check (`O(n²)` & `k*(k-1)//2 = 6` solid); re-check in 1 week |
-| Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-17 | 2026-12-20 | 3 days | Practice `ord(ch) - ord("a")` indexing & `tuple(counts)` cleanly from scratch |
+| Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-20 | 2026-12-27 | 1 week | Passed 3-day `ord()` check (`ord(ch) - ord("a")` clean); remind `tuple(freq)` for hashable key; re-check in 1 week |
 | Container With Most Water (Greedy Two Pointers Signal) | 2026-12-19 | 2026-12-22 | 3 days | Test recognizing two-boundary greedy elimination on an unseen unsorted array |

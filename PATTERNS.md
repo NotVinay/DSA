@@ -24,6 +24,9 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Sorted array with negatives/symmetry where largest values sit at both ends | Opposite-End Two Pointers + Reverse Fill |
 | **Sorted** array asking for pair/triplet summing to target in `O(1)` space | Converging Two Pointers (Sorted Sum) |
 | Optimize `width * bottleneck` between two boundaries `(i, j)` in an unsorted array | Greedy Converging Two Pointers |
+| Max/min/average over every contiguous subarray/substring of **fixed length `k`** | Fixed-Size Sliding Window |
+| Check duplicates / membership within distance `<= k` (`O(k)` space) | Fixed-Size Sliding Window + HashSet |
+| Longest/shortest **contiguous** substring/subarray satisfying a dynamic rule | Variable-Size Sliding Window |
 
 ---
 
@@ -538,6 +541,94 @@ while left < right:
         left += 1                   # Left is the bottleneck; eliminate it
     else:
         right -= 1                  # Right is the bottleneck; eliminate it
+return best
+```
+
+</details>
+
+---
+
+### 19. Fixed-Size Sliding Window (Length `k`)
+- **Topic:** Sliding Window
+- **Signal:** *"Contiguous subarray/substring of **fixed length `k`**"* (max sum, max average, check anagram/duplicate within `k` distance).
+- **Mental Model:** *"Build the first window `[0 .. k-1]` once, then slide `right` from `k` to `n - 1`: add incoming `nums[right]` and remove outgoing `nums[right - k]` in `O(1)`. Divide or finalize outside the loop when possible."*
+- **Watch Out:** `sum(nums[:k])` allocates an `O(k)` slice copy — use `sum(nums[i] for i in range(k))` (or a `for` loop) for true `O(1)` space!
+- **Problems Solved:**
+  - *Maximum Average Subarray I* (LeetCode 643 — Easy)
+- **Similar Problems:**
+  - *Number of Sub-arrays of Size K and Average >= Threshold* (LeetCode 1343)
+  - *Maximum Number of Vowels in a Substring of Given Length* (LeetCode 1456)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+window_sum = sum(nums[i] for i in range(k))  # True O(1) space (avoids slice copy)
+best = window_sum
+for right in range(k, len(nums)):
+    window_sum += nums[right] - nums[right - k]
+    best = max(best, window_sum)
+return best / float(k)
+```
+
+</details>
+
+---
+
+### 20. Fixed-Size Sliding Window + HashSet
+- **Topic:** Sliding Window / HashSet
+- **Signal:** *"Are there duplicates within `k` indices (`abs(i - j) <= k`)?"* or *"track distinct items inside the last `k` elements"* with bounded **`O(min(n, k))` space**.
+- **Mental Model:** *"Keep a `set` containing at most the last `k` elements. Before checking `nums[right] in seen`, if `right > k`, evict `nums[right - k - 1]` so only indices within distance `k` remain."*
+- **Watch Out:** Evict *before* checking `num in seen` so `k = 0` works automatically (window empties before each check!).
+- **Problems Solved:**
+  - *Contains Duplicate II* (LeetCode 219 — Easy)
+- **Similar Problems:**
+  - *Contains Duplicate III* (LeetCode 220 — fixed window + sorted buckets / BST)
+  - *Repeated DNA Sequences* (LeetCode 187 — fixed length-10 window + `set`)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+seen = set()
+for right, val in enumerate(nums):
+    if right > k:
+        seen.discard(nums[right - k - 1])   # Evict item outside distance k
+    if val in seen:
+        return True
+    seen.add(val)
+return False
+```
+
+</details>
+
+---
+
+### 21. Variable-Size Sliding Window + HashSet / HashMap
+- **Topic:** Sliding Window
+- **Signal:** *"Longest / shortest contiguous substring or subarray"* satisfying a validity constraint (unique characters, at most `k` distinct, sum `<= target`).
+- **Mental Model:** *"Expand `right` step-by-step. While the window `[left .. right]` is invalid (e.g., `s[right] in seen`), remove `s[left]` and advance `left += 1`. Then add `s[right]` and update `best = max(best, right - left + 1)`."*
+- **Watch Out:** Always shrink via `while` (not `if`) until valid again, and initialize `best = 0` so empty inputs return `0` instead of `-inf`.
+- **Problems Solved:**
+  - *Longest Substring Without Repeating Characters* (LeetCode 3 — Medium)
+- **Similar Problems:**
+  - *Longest Repeating Character Replacement* (LeetCode 424)
+  - *Max Consecutive Ones III* (LeetCode 1004)
+  - *Minimum Size Subarray Sum* (LeetCode 209 — shrink while valid to minimize!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+left = 0
+seen = set()
+best = 0
+for right, ch in enumerate(s):
+    while ch in seen:               # Shrink until window is valid again
+        seen.discard(s[left])
+        left += 1
+    seen.add(ch)
+    best = max(best, right - left + 1)
 return best
 ```
 

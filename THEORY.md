@@ -9,6 +9,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 4. [HashMap](#4-hashmap)
 5. [HashSet](#5-hashset)
 6. [Two Pointers](#6-two-pointers)
+7. [Sliding Window](#7-sliding-window)
 
 ---
 
@@ -371,5 +372,73 @@ function hasPairSum(nums, target) {
     else right--;
   }
   return false;
+}
+```
+
+---
+
+## 7. Sliding Window
+
+### What & Why
+A **Sliding Window** maintains a **contiguous** range `[left .. right]` across an array or string instead of recalculating from scratch for every subarray/substring (`O(n * k)` or `O(n²)`). When the window shifts right by 1, you **add the new incoming element** at `right` and **remove the old outgoing element** leaving from `left` in `O(1)`!
+
+### Two Main Types
+1. **Fixed-Size Window (length `k`):** Window size never changes (`right - left + 1 == k`). Slide 1 step: `+ nums[right]`, `- nums[right - k]`.
+2. **Variable-Size (Dynamic) Window:** Expand `right` to grow the window; whenever the window becomes **invalid** (or satisfies a target condition), shrink `left` in a `while` loop until valid again.
+
+### Time & Space Complexity
+- **Time Complexity:** **`O(n)`** — even with a `while` loop inside the `for` loop! `right` moves forward `n` times and `left` moves forward at most `n` times total (neither pointer ever moves backward) → `O(2n) = O(n)`.
+- **Space Complexity:** **`O(1)`** for numeric sum/count windows, or **`O(k)` / `O(charset)`** when tracking window contents with a `set` or `dict`.
+
+### When to Use (Interview Signals)
+- **"Contiguous subarray"** or **"substring"** (must be consecutive, not subsequence!).
+- Fixed size `k` (max/min sum/average of length `k`, anagram of length `k`).
+- Longest / shortest / count of subarrays satisfying a condition (e.g. *"at most `k` distinct"*, *"no repeating characters"*, *"sum `>= target`"* on positive numbers).
+
+### Common Mistakes
+1. Recomputing the whole window sum/map inside the loop (`sum(nums[left:right+1])` → back to `O(n * k)`!).
+2. Confusing **window length** formula: `right - left + 1` (off-by-one forgetting `+ 1`).
+3. Using `if` instead of `while` when shrinking a variable window (if one step isn't enough to restore validity).
+4. Updating `best` **before** shrinking an invalid window (for "longest valid") or **after** over-shrinking (for "shortest valid").
+
+### Coding Examples
+**Python**
+```python
+# 1. Fixed-size window of length k (max sum of k consecutive elements)
+def max_sum_subarray(nums, k):
+    window_sum = sum(nums[:k])
+    best = window_sum
+    for right in range(k, len(nums)):
+        window_sum += nums[right] - nums[right - k]   # Add incoming, drop outgoing
+        best = max(best, window_sum)
+    return best
+
+# 2. Variable-size window (longest subarray with sum <= target, positive nums)
+def longest_subarray_at_most(nums, target):
+    left = 0
+    curr_sum = 0
+    best = 0
+    for right in range(len(nums)):
+        curr_sum += nums[right]
+        while curr_sum > target:          # Shrink until valid again
+            curr_sum -= nums[left]
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+```
+
+**JavaScript**
+```javascript
+function longestSubarrayAtMost(nums, target) {
+  let left = 0, currSum = 0, best = 0;
+  for (let right = 0; right < nums.length; right++) {
+    currSum += nums[right];
+    while (currSum > target) {
+      currSum -= nums[left];
+      left++;
+    }
+    best = Math.max(best, right - left + 1);
+  }
+  return best;
 }
 ```
