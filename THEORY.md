@@ -10,6 +10,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 5. [HashSet](#5-hashset)
 6. [Two Pointers](#6-two-pointers)
 7. [Sliding Window](#7-sliding-window)
+8. [Prefix Sum](#8-prefix-sum)
 
 ---
 
@@ -440,5 +441,64 @@ function longestSubarrayAtMost(nums, target) {
     best = Math.max(best, right - left + 1);
   }
   return best;
+}
+```
+
+---
+
+## 8. Prefix Sum
+
+### What & Why
+A **Prefix Sum** array precomputes running totals from index `0` up to every index `i` so that the sum of **any** contiguous subarray `[left .. right]` can be answered in **`O(1)`** time instead of looping `O(n)` every time!
+
+Think of mile markers on a highway: if mile marker `2` is at 10 km and mile marker `5` is at 35 km, the distance from `2` to `5` is simply `35 - 10 = 25` km — no re-measuring needed!
+
+### How It Works (`n + 1` Padding Trick)
+Build `prefix` of length **`n + 1`** with `prefix[0] = 0`:
+- `prefix[i + 1] = prefix[i] + nums[i]` (sum of the first `i + 1` elements: `nums[0 .. i]`).
+- Then the sum of `nums[left .. right]` (inclusive) is ALWAYS:
+  `prefix[right + 1] - prefix[left]`
+- Notice why `prefix[0] = 0` is magic: when `left == 0`, `prefix[right + 1] - prefix[0]` works with **zero `if left == 0:` edge-case code**!
+
+### Time & Space Complexity
+- **Precompute `prefix`:** `O(n)` time, `O(n)` space.
+- **Each range sum query:** **`O(1)`** time!
+- *(When only scanning once left-to-right, e.g., tracking running sum + total sum or HashMap of prefix sums, `O(n)` time and `O(1)` or `O(n)` space.)*
+
+### When to Use (Prefix Sum vs Sliding Window!)
+1. **Repeated range sum queries** (`Q` queries asking for sum from `left` to `right` → `O(n + Q)` instead of `O(n * Q)`).
+2. **"Subarray sum equals `k`" with NEGATIVE numbers:** Sliding Window **breaks** when negatives exist (expanding `right` can shrink the sum, shrinking `left` can grow it!). **Prefix Sum + HashMap** handles negatives cleanly in `O(n)`.
+3. **Left sum vs Right sum** at an index `i` (`right_sum = total_sum - left_sum - nums[i]`).
+
+### Common Mistakes
+1. Off-by-one errors without `prefix[0] = 0` (forgetting `if left == 0:` or mixing `prefix[right]` vs `prefix[right + 1]`).
+2. Trying to use **Sliding Window** for subarray sum when **negative numbers or zeroes** are allowed!
+3. Forgetting `{0: 1}` (an empty prefix sum of `0` seen once) when counting subarrays summing to `k` starting from index `0`.
+
+### Coding Examples
+**Python**
+```python
+def build_prefix_sums(nums):
+    prefix = [0] * (len(nums) + 1)             # prefix[0] = 0 avoids left==0 edge case
+    for i, num in enumerate(nums):
+        prefix[i + 1] = prefix[i] + num
+    return prefix
+
+def range_sum(prefix, left, right):            # Sum of nums[left .. right] in O(1)
+    return prefix[right + 1] - prefix[left]
+```
+
+**JavaScript**
+```javascript
+function buildPrefixSums(nums) {
+  const prefix = new Array(nums.length + 1).fill(0);
+  for (let i = 0; i < nums.length; i++) {
+    prefix[i + 1] = prefix[i] + nums[i];
+  }
+  return prefix;
+}
+
+function rangeSum(prefix, left, right) {
+  return prefix[right + 1] - prefix[left];
 }
 ```

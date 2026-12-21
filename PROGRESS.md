@@ -11,9 +11,9 @@
 | :--- | :--- |
 | Current Study Streak | 7 days |
 | Total Study Days | 7 |
-| Total Problems Attempted | 23 |
-| Total Solved Independently | 21 |
-| Total Topics Covered | 7 |
+| Total Problems Attempted | 26 |
+| Total Solved Independently | 23 |
+| Total Topics Covered | 8 |
 | Last Study Date | 2026-12-21 |
 
 ## Topic Progress
@@ -27,7 +27,7 @@
 | Phase 1 | HashSet | Comfortable | 3 | 3 | 0 | 0 | High |
 | Phase 2 | Two Pointers | Comfortable | 3 | 3 | 0 | 0 | Medium |
 | Phase 2 | Sliding Window | Comfortable | 3 | 3 | 0 | 0 | Medium |
-| Phase 2 | Prefix Sum | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 2 | Prefix Sum | Comfortable | 3 | 2 | 1 | 0 | Medium |
 | Phase 2 | Sorting | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 2 | Binary Search | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Linked List | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -76,6 +76,9 @@
 | 2026-12-20 | Maximum Average Subarray I | Sliding Window | Fixed-Size Sliding Window | Easy | Independent | 0 | O(n) | Optimal `O(n)` slide + single division at end; note `nums[:k]` allocates `O(k)` slice (use `range(k)` for true `O(1)` space) | No |
 | 2026-12-21 | Contains Duplicate II | Sliding Window | Fixed Window + HashSet | Easy | Independent | 0 | O(n) | Built `O(n)` space `dict` first, then independently optimized to `O(min(n, k))` space `set` window; handles `k=0` cleanly | No |
 | 2026-12-21 | Longest Substring Without Repeating Characters | Sliding Window | Variable Window + HashSet | Medium | Independent | 0 | O(n) | Fixed `maxCount=0` for `""` from brute force review; clean `O(2n)` `set` window; practice blind pattern spotting | No |
+| 2026-12-21 | Range Sum Query - Immutable | Prefix Sum | 1D Prefix Sum (`n+1` Padded) | Easy | Independent | 0 | O(n) init / O(1) query | Clean `n+1` padded `self.prefix`; remember inclusive slice `nums[l:r+1]` & negative values | No |
+| 2026-12-21 | Find Pivot Index | Prefix Sum | Running Prefix vs Total Sum | Easy | Solved with hint | 1 | O(n) | Initial in-place prefix hit Python `nums[-1]` wrap-around bug at `i=0`; switched to `total_sum - prev_sum - nums[i]` (`O(1)` space) | Yes |
+| 2026-12-21 | Subarray Sum Equals K | Prefix Sum | Prefix Sum + HashMap (`curr - k`) | Medium | Independent | 0 | O(n) | Independently nailed `{0: 1}` base, frequency count, and check-before-insert for `k=0` & negatives | Yes |
 
 ## Spaced Revision Queue
 
@@ -83,4 +86,6 @@
 | :--- | :--- | :--- | :--- | :--- |
 | Number of Good Pairs (Pair Counting & `i < j` Big-O) | 2026-12-18 | 2026-12-25 | 1 week | Passed 3-day check (`O(n²)` & `k*(k-1)//2 = 6` solid); re-check in 1 week |
 | Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-20 | 2026-12-27 | 1 week | Passed 3-day `ord()` check (`ord(ch) - ord("a")` clean); remind `tuple(freq)` for hashable key; re-check in 1 week |
-| Container With Most Water (Greedy Two Pointers Signal) | 2026-12-19 | 2026-12-22 | 3 days | Test recognizing two-boundary greedy elimination on an unseen unsorted array |
+| Container With Most Water (Greedy Two Pointers Signal) | 2026-12-21 | 2026-12-28 | 1 week | Passed 2-day check (spotted Two Pointers & sorted x-axis clue); remember run full `left < right` eliminating shorter wall |
+| Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-21 | 2026-12-24 | 3 days | Re-check `total_sum - left_sum - num` pattern & avoiding Python `nums[-1]` wrap-around |
+| Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-21 | 2026-12-24 | 3 days | Re-test spotting `curr_sum - k` + `{0: 1}` base + check-before-insert from scratch |

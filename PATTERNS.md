@@ -27,6 +27,9 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Max/min/average over every contiguous subarray/substring of **fixed length `k`** | Fixed-Size Sliding Window |
 | Check duplicates / membership within distance `<= k` (`O(k)` space) | Fixed-Size Sliding Window + HashSet |
 | Longest/shortest **contiguous** substring/subarray satisfying a dynamic rule | Variable-Size Sliding Window |
+| Repeated subarray sum queries `[left .. right]` on a static array | 1D Prefix Sum (`n + 1` Padded) |
+| Compare left-side sum vs right-side sum around index `i` in `O(1)` space | Running Prefix vs Total Sum (`O(1)` Space) |
+| Count/find **subarrays summing to `k`** when **negative numbers** exist | Prefix Sum + HashMap (`curr - k`) |
 
 ---
 
@@ -630,6 +633,90 @@ for right, ch in enumerate(s):
     seen.add(ch)
     best = max(best, right - left + 1)
 return best
+```
+
+</details>
+
+---
+
+### 22. 1D Prefix Sum (`n + 1` Padded Range Query)
+- **Topic:** Prefix Sum
+- **Signal:** Repeated queries asking for the sum (or cumulative count) of `nums[left .. right]` on an unchanging array.
+- **Mental Model:** *"Build `prefix` of length `n + 1` with `prefix[0] = 0` so `prefix[i + 1] = prefix[i] + nums[i]`. Every inclusive range `[left .. right]` then answers in `O(1)` via `prefix[right + 1] - prefix[left]` without a `left == 0` special case."*
+- **Problems Solved:**
+  - *Range Sum Query - Immutable* (LeetCode 303 — Easy)
+- **Similar Problems:**
+  - *Running Sum of 1d Array* (LeetCode 1480)
+  - *Range Sum Query 2D - Immutable* (LeetCode 304 — 2D `(m+1) x (n+1)` prefix grid!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+prefix = [0] * (len(nums) + 1)
+for i, num in enumerate(nums):
+    prefix[i + 1] = prefix[i] + num
+
+# Inclusive sum of nums[left .. right] in O(1):
+range_sum = prefix[right + 1] - prefix[left]
+```
+
+</details>
+
+---
+
+### 23. Running Prefix vs Total Sum (`O(1)` Space)
+- **Topic:** Prefix Sum
+- **Signal:** Partitioning or comparing the **left side vs right side** around an index `i` without needing multiple arbitrary `[l .. r]` queries.
+- **Mental Model:** *"Precompute `total_sum = sum(nums)` in Pass 1 (`O(n)`). In Pass 2, maintain `left_sum` as you scan — then `right_sum` at `i` is simply `total_sum - left_sum - nums[i]` in `O(1)` time and `O(1)` space without mutating `nums`."*
+- **Watch Out:** Never rely on `nums[i - 1]` at `i = 0` in Python — negative indexing wraps around to `nums[-1]` instead of returning `0`!
+- **Problems Solved:**
+  - *Find Pivot Index* (LeetCode 724 — Easy)
+- **Similar Problems:**
+  - *Find the Middle Index in Array* (LeetCode 1991 — identical!)
+  - *Number of Ways to Split Array* (LeetCode 2270)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+total_sum = sum(nums)
+left_sum = 0
+for i, num in enumerate(nums):
+    right_sum = total_sum - left_sum - num
+    if left_sum == right_sum:
+        return i
+    left_sum += num
+return -1
+```
+
+</details>
+
+---
+
+### 24. Prefix Sum + HashMap (`curr_sum - k`)
+- **Topic:** Prefix Sum / HashMap
+- **Signal:** *"Count subarrays (or find longest subarray) summing to `k`"* when **negative numbers / zeroes** exist (so Sliding Window breaks!).
+- **Mental Model:** *"Keep running `curr_sum` and a HashMap `seen = {0: 1}` storing `prefix_sum → frequency`. At each step, any earlier prefix equal to `curr_sum - k` creates a valid subarray ending here. Always check `curr_sum - k in seen` **before** incrementing `seen[curr_sum]`."*
+- **Watch Out:** Never omit `{0: 1}` (misses subarrays starting at index `0`), and never update `seen[curr_sum]` before checking (breaks `k = 0` by matching empty subarrays!).
+- **Problems Solved:**
+  - *Subarray Sum Equals K* (LeetCode 560 — Medium)
+- **Similar Problems:**
+  - *Continuous Subarray Sum* (LeetCode 523 — store `curr_sum % k → earliest index`)
+  - *Contiguous Array* (LeetCode 525 — treat `0` as `-1`, look for `curr_sum` seen earlier)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+seen = {0: 1}               # Empty prefix sum 0 seen once
+curr_sum = 0
+count = 0
+for num in nums:
+    curr_sum += num
+    count += seen.get(curr_sum - k, 0)    # Check BEFORE updating seen
+    seen[curr_sum] = seen.get(curr_sum, 0) + 1
+return count
 ```
 
 </details>
