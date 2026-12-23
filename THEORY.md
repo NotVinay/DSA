@@ -12,6 +12,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 7. [Sliding Window](#7-sliding-window)
 8. [Prefix Sum](#8-prefix-sum)
 9. [Sorting](#9-sorting)
+10. [Binary Search](#10-binary-search)
 
 ---
 
@@ -561,3 +562,86 @@ nums.sort((a, b) => a - b);                // [1, 2, 10] (numeric, NOT string so
 const pairs = [[2, 5], [1, 9], [2, 1]];
 pairs.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
 ```
+
+---
+
+## 10. Binary Search
+
+### What & Why
+**Binary Search** cuts the remaining search space **in half** every single step instead of checking items one by one (`O(n)`). On 1,000,000 sorted elements, linear search can take 1,000,000 steps — Binary Search takes **at most 20 steps (`log₂(1,000,000) ≈ 20`)**!
+
+### How It Works
+Keep a search interval `[left .. right]` (inclusive). Check `mid = left + (right - left) // 2`:
+- If `nums[mid] == target` → found!
+- If `nums[mid] < target` → `target` cannot be in `[left .. mid]`, so `left = mid + 1`.
+- If `nums[mid] > target` → `target` cannot be in `[mid .. right]`, so `right = mid - 1`.
+
+### Time & Space Complexity
+- **Time Complexity:** **`O(log n)`** (halves the remaining range each step).
+- **Space Complexity:** **`O(1)`** iterative (`O(log n)` call stack if recursive — prefer iterative!).
+
+### When to Use (The Monotonicity Signal!)
+1. **"Sorted array"** + **`O(log n)` time** required.
+2. **Boundary / First-True search:** Any condition that flips once from `False → True` (e.g., first bad version, lower bound `>= target`).
+3. **Rotated sorted array:** At least **one half** (`[left..mid]` or `[mid..right]`) is always normally sorted!
+4. **Search on Answer:** Finding minimum/maximum feasible capacity/speed (`Koko Eating Bananas`).
+
+### Common Mistakes
+1. **Infinite loop** when setting `left = mid` (since `mid` rounds down, `left = mid` can stall when `right == left + 1`!).
+2. Using `while left < right:` for exact match — misses checking the final 1-element range (`left == right`)!
+3. `(left + right) // 2` overflowing 32-bit ints in Go/Java/C++ — always write `left + (right - left) // 2`.
+4. Using `nums[left] < nums[mid]` instead of `<=` when checking if the left half is sorted in a rotated array (fails when `left == mid` in 2-element ranges!).
+
+### Coding Examples
+**Python**
+```python
+def binary_search(nums, target):
+    left, right = 0, len(nums) - 1
+    while left <= right:                       # <= checks single-element range too
+        mid = left + (right - left) // 2       # Overflow-safe midpoint
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+def first_at_least(nums, target):              # Lower bound: first index >= target
+    left, right = 0, len(nums)                 # Note right = len(nums) if target > all
+    while left < right:
+        mid = left + (right - left) // 2
+        if nums[mid] >= target:
+            right = mid                        # mid might be the answer, keep it
+        else:
+            left = mid + 1                     # mid is too small, discard it
+    return left
+```
+
+**JavaScript**
+```javascript
+function binarySearch(nums, target) {
+  let left = 0, right = nums.length - 1;
+  while (left <= right) {
+    const mid = left + Math.floor((right - left) / 2);
+    if (nums[mid] === target) return mid;
+    if (nums[mid] < target) left = mid + 1;
+    else right = mid - 1;
+  }
+  return -1;
+}
+```
+
+### Boundary Binary Search Examples (`False → True` Template)
+
+1. **Lower Bound (`first >= target`)** — `nums = [2, 5, 5, 5, 9]`, `target = 5`
+   - Condition `nums[i] >= 5`: `[False, True, True, True, True]` → first `True` is index **`1`**.
+   - If `target = 6`: `[False, False, False, False, True]` → index **`4`** (where `9` sits).
+   - If `target = 10`: `[False, False, False, False, False]` → index **`5` (`len(nums)`)** (why `r = len(nums)` is used!).
+2. **Upper Bound (`first > target`)** — `nums = [2, 5, 5, 5, 9]`, `target = 5`
+   - Condition `nums[i] > 5`: `[False, False, False, False, True]` → first `True` is index **`4`** (`9`).
+   - **Last occurrence of `5`** = `upper_bound - 1 = 4 - 1 = 3`!
+   - If `target = 9`: `[False, False, False, False, False]` → index **`5`**, so last `9` is `5 - 1 = 4`!
+3. **Rotated Pivot / Min (`first <= nums[-1]`)** — `nums = [4, 5, 6, 7, 0, 1, 2]` (`nums[-1] = 2`)
+   - Condition `nums[i] <= 2`: `[False, False, False, False, True, True, True]` → first `True` is index **`4`** (`0`).
+   - Note: Here the minimum *must* exist inside the array (`0 .. len(nums) - 1`), so `r = len(nums) - 1` works cleanly!

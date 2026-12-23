@@ -33,6 +33,9 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Match elements across two unsorted lists greedily (smallest-to-smallest) | Sort + Greedy Two Pointers |
 | Merge or detect overlapping `[start, end]` intervals | Interval Sorting & Merging (`res[-1]`) |
 | Partition/sort into 3 groups (`< pivot`, `== pivot`, `> pivot`) in 1 pass (`O(1)` space) | 3-Way In-Place Partition (Dutch National Flag) |
+| **Sorted** array asking for exact target index in **`O(log n)`** | Classic Iterative Binary Search |
+| Find **first** position `>= target` / insertion point / first `True` in **`O(log n)`** | Lower-Bound Binary Search (`first >= target`) |
+| Search in a **rotated sorted array** in **`O(log n)`** | Modified Binary Search (Sorted Half / Pivot) |
 
 ---
 
@@ -813,6 +816,104 @@ while mid <= high:
     else:
         nums[mid], nums[high] = nums[high], nums[mid]
         high -= 1
+```
+
+</details>
+
+---
+
+### 28. Classic Iterative Binary Search
+- **Topic:** Binary Search
+- **Signal:** **Sorted** array asking to locate an exact `target` in **`O(log n)` time**.
+- **Mental Model:** *"Keep inclusive bounds `l = 0, r = len(nums) - 1` (`while l <= r:`). Check `m = l + (r - l) // 2`: match returns `m`; `nums[m] > target` sets `r = m - 1`; `nums[m] < target` sets `l = m + 1`. When the loop exits without a match, `l` sits at the exact sorted insertion index."*
+- **Problems Solved:**
+  - *Binary Search* (LeetCode 704 — Easy)
+- **Similar Problems:**
+  - *Guess Number Higher or Lower* (LeetCode 374)
+  - *Sqrt(x)* (LeetCode 69 — binary search over `[0 .. x]`)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+l, r = 0, len(nums) - 1
+while l <= r:
+    m = l + (r - l) // 2
+    if nums[m] == target:
+        return m
+    elif nums[m] > target:
+        r = m - 1
+    else:
+        l = m + 1
+return -1
+```
+
+</details>
+
+---
+
+### 29. Lower-Bound & Upper-Bound Binary Search (`>=` / `>`)
+- **Topic:** Binary Search
+- **Signal:** *"Find insertion position"*, *"find first/last occurrence"*, or *"find the boundary where condition flips `False → True`"* in **`O(log n)`**.
+- **Mental Model:** *"Search `[0 .. len(nums)]` (note `r = len(nums)` so 'after the end' is reachable!) with `while l < r:`. `nums[m] >= target` finds **Lower Bound** (first `>= target`); `nums[m] > target` finds **Upper Bound** (first `> target`), so **last `== target`** is `upper_bound - 1`. Check `l1 == len(nums) or nums[l1] != target` right after Lower Bound to skip the 2nd search when absent."*
+- **Watch Out:** Never do `l = m` when `m` rounds down (infinite loop!). Always guard `l1` before indexing `nums[l2 - 1]` so `l2 = 0` never wraps to `nums[-1]` in Python.
+- **Problems Solved:**
+  - *Search Insert Position* (LeetCode 35 — Easy)
+  - *Find First and Last Position of Element in Sorted Array* (LeetCode 34 — Medium)
+- **Similar Problems:**
+  - *First Bad Version* (LeetCode 278)
+  - *Count Negative Numbers in a Sorted Matrix* (LeetCode 1351)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+l, r = 0, len(nums)          # Include len(nums) if answer can be past the end
+while l < r:
+    m = l + (r - l) // 2
+    if nums[m] >= target:
+        r = m                # m might be the first valid spot, keep it
+    else:
+        l = m + 1            # m is strictly too small, discard it
+return l
+```
+
+</details>
+
+---
+
+### 30. Modified Binary Search (Rotated Sorted Array)
+- **Topic:** Binary Search
+- **Signal:** *"Sorted array rotated at an unknown pivot"* asking for `target` or minimum element in **`O(log n)`**.
+- **Mental Model:** *"Two ways to think about it: (1) **Find Pivot** via `nums[m] <= nums[-1]` (`False..False..True..True` lower bound!) then search the right or left half; OR (2) **1-Pass Sorted Half** — at any `m`, either `[l..m]` (`nums[l] <= nums[m]`) or `[m..r]` is strictly sorted, so check if `target` lies inside the sorted half's `[min..max]` bounds."*
+- **Watch Out:** Always use `<=` in `nums[l] <= nums[m]` (handles 2-element slices where `l == m`), and use `r = len(nums) - 1` whenever indexing `nums[m]`.
+- **Problems Solved:**
+  - *Search in Rotated Sorted Array* (LeetCode 33 — Medium)
+- **Similar Problems:**
+  - *Find Minimum in Rotated Sorted Array* (LeetCode 153 — just the pivot-find step!)
+  - *Find First and Last Position of Element in Sorted Array* (LeetCode 34 — Lower Bound + Upper Bound)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+# 1-Pass Sorted-Half Binary Search:
+l, r = 0, len(nums) - 1
+while l <= r:
+    m = l + (r - l) // 2
+    if nums[m] == target:
+        return m
+    if nums[l] <= nums[m]:              # Left half [l..m] is sorted
+        if nums[l] <= target < nums[m]:
+            r = m - 1
+        else:
+            l = m + 1
+    else:                               # Right half [m..r] is sorted
+        if nums[m] < target <= nums[r]:
+            l = m + 1
+        else:
+            r = m - 1
+return -1
 ```
 
 </details>

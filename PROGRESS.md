@@ -2,7 +2,7 @@
 
 - **Goal:** Build strong DSA fundamentals & pattern recognition for coding interviews
 - **Languages:** Python (primary for practice; 7+ yrs Go/TS/JS background) & JavaScript
-- **Current Phase:** Phase 2 — Core Interview Patterns (Phase 1 Foundations Complete!)
+- **Current Phase:** Phase 3 — Basic Data Structures (Phase 1 & 2 Complete!)
 - **Current Difficulty Level:** Week 1–2 (Mostly Easy)
 - **Start Date:** 2026-12-15
 
@@ -11,9 +11,9 @@
 | :--- | :--- |
 | Current Study Streak | 9 days |
 | Total Study Days | 9 |
-| Total Problems Attempted | 29 |
-| Total Solved Independently | 25 |
-| Total Topics Covered | 9 |
+| Total Problems Attempted | 33 |
+| Total Solved Independently | 29 |
+| Total Topics Covered | 10 |
 | Last Study Date | 2026-12-23 |
 
 ## Topic Progress
@@ -29,7 +29,7 @@
 | Phase 2 | Sliding Window | Comfortable | 3 | 3 | 0 | 0 | Medium |
 | Phase 2 | Prefix Sum | Comfortable | 3 | 2 | 1 | 0 | Medium |
 | Phase 2 | Sorting | Comfortable | 3 | 2 | 1 | 0 | Medium |
-| Phase 2 | Binary Search | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 2 | Binary Search | Comfortable | 4 | 4 | 0 | 0 | High |
 | Phase 3 | Linked List | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Stack | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Queue | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -82,6 +82,10 @@
 | 2026-12-22 | Assign Cookies | Sorting | Sort + Greedy Two Pointers | Easy | Independent | 0 | O(n log n + m log m) | Clean non-mutating `sorted()` + greedy pointer; remember sorting dominates two-pointer scan (`O(n log n + m log m)` not `O(m+n)`) | No |
 | 2026-12-23 | Merge Intervals | Sorting | Interval Sorting & Merging | Medium | Independent | 0 | O(n log n) | Self-debugged 3-overlap bug by merging against `res[-1]` & handling `<2` edge cases; non-mutating `sorted()` | No |
 | 2026-12-23 | Sort Colors | Sorting | 3-Way Partition (Dutch National Flag) | Medium | Solved with hint | 1 | O(n) | Built 2-pass counting sort (`count[1]` typo in `2` branch) & working 1-pass DNF in `O(1)` space | Yes |
+| 2026-12-23 | Binary Search | Binary Search | Classic Iterative Binary Search | Easy | Independent | 0 | O(log n) | Clean iterative `l <= r` with overflow-safe midpoint in `O(1)` space | No |
+| 2026-12-23 | Search Insert Position | Binary Search | Lower-Bound Binary Search | Easy | Independent | 0 | O(log n) | Self-caught `target > nums[-1]` edge case with `l < r`; `r = len(nums)` or `l <= r` handles it automatically | No |
+| 2026-12-23 | Search in Rotated Sorted Array | Binary Search | Pivot Binary Search / Sorted Half | Medium | Independent | 0 | O(log n) | Solved via pivot find + 2 binary searches; watch `r = len(nums)` with `l <= r`; requested lower/upper bound practice | Yes |
+| 2026-12-23 | Find First and Last Position of Element in Sorted Array | Binary Search | Lower + Upper Bound | Medium | Independent | 0 | O(log n) | Clean `>=` lower bound & `>` upper bound; can early-return `[-1, -1]` right after `l1` to skip 2nd search & avoid `nums[-1]` at `l2=0` | No |
 
 ## Spaced Revision Queue
 
@@ -93,3 +97,4 @@
 | Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-21 | 2026-12-24 | 3 days | Re-check `total_sum - left_sum - num` pattern & avoiding Python `nums[-1]` wrap-around |
 | Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-21 | 2026-12-24 | 3 days | Re-test spotting `curr_sum - k` + `{0: 1}` base + check-before-insert from scratch |
 | Sort Colors (Dutch National Flag 3-Way Partition) | 2026-12-23 | 2026-12-26 | 3 days | Practice 3-pointer `low/mid/high` invariant from memory |
+| Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-23 | 2026-12-26 | 3 days | Reinforce lower/upper bound & sorted-half `nums[l] <= nums[m]` check |
