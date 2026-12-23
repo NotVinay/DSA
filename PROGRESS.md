@@ -9,12 +9,12 @@
 ## Consistency Metrics
 | Metric | Value |
 | :--- | :--- |
-| Current Study Streak | 7 days |
-| Total Study Days | 7 |
-| Total Problems Attempted | 26 |
-| Total Solved Independently | 23 |
-| Total Topics Covered | 8 |
-| Last Study Date | 2026-12-21 |
+| Current Study Streak | 9 days |
+| Total Study Days | 9 |
+| Total Problems Attempted | 29 |
+| Total Solved Independently | 25 |
+| Total Topics Covered | 9 |
+| Last Study Date | 2026-12-23 |
 
 ## Topic Progress
 
@@ -28,7 +28,7 @@
 | Phase 2 | Two Pointers | Comfortable | 3 | 3 | 0 | 0 | Medium |
 | Phase 2 | Sliding Window | Comfortable | 3 | 3 | 0 | 0 | Medium |
 | Phase 2 | Prefix Sum | Comfortable | 3 | 2 | 1 | 0 | Medium |
-| Phase 2 | Sorting | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 2 | Sorting | Comfortable | 3 | 2 | 1 | 0 | Medium |
 | Phase 2 | Binary Search | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Linked List | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Stack | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -79,6 +79,9 @@
 | 2026-12-21 | Range Sum Query - Immutable | Prefix Sum | 1D Prefix Sum (`n+1` Padded) | Easy | Independent | 0 | O(n) init / O(1) query | Clean `n+1` padded `self.prefix`; remember inclusive slice `nums[l:r+1]` & negative values | No |
 | 2026-12-21 | Find Pivot Index | Prefix Sum | Running Prefix vs Total Sum | Easy | Solved with hint | 1 | O(n) | Initial in-place prefix hit Python `nums[-1]` wrap-around bug at `i=0`; switched to `total_sum - prev_sum - nums[i]` (`O(1)` space) | Yes |
 | 2026-12-21 | Subarray Sum Equals K | Prefix Sum | Prefix Sum + HashMap (`curr - k`) | Medium | Independent | 0 | O(n) | Independently nailed `{0: 1}` base, frequency count, and check-before-insert for `k=0` & negatives | Yes |
+| 2026-12-22 | Assign Cookies | Sorting | Sort + Greedy Two Pointers | Easy | Independent | 0 | O(n log n + m log m) | Clean non-mutating `sorted()` + greedy pointer; remember sorting dominates two-pointer scan (`O(n log n + m log m)` not `O(m+n)`) | No |
+| 2026-12-23 | Merge Intervals | Sorting | Interval Sorting & Merging | Medium | Independent | 0 | O(n log n) | Self-debugged 3-overlap bug by merging against `res[-1]` & handling `<2` edge cases; non-mutating `sorted()` | No |
+| 2026-12-23 | Sort Colors | Sorting | 3-Way Partition (Dutch National Flag) | Medium | Solved with hint | 1 | O(n) | Built 2-pass counting sort (`count[1]` typo in `2` branch) & working 1-pass DNF in `O(1)` space | Yes |
 
 ## Spaced Revision Queue
 
@@ -89,3 +92,4 @@
 | Container With Most Water (Greedy Two Pointers Signal) | 2026-12-21 | 2026-12-28 | 1 week | Passed 2-day check (spotted Two Pointers & sorted x-axis clue); remember run full `left < right` eliminating shorter wall |
 | Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-21 | 2026-12-24 | 3 days | Re-check `total_sum - left_sum - num` pattern & avoiding Python `nums[-1]` wrap-around |
 | Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-21 | 2026-12-24 | 3 days | Re-test spotting `curr_sum - k` + `{0: 1}` base + check-before-insert from scratch |
+| Sort Colors (Dutch National Flag 3-Way Partition) | 2026-12-23 | 2026-12-26 | 3 days | Practice 3-pointer `low/mid/high` invariant from memory |

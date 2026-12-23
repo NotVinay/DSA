@@ -11,6 +11,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 6. [Two Pointers](#6-two-pointers)
 7. [Sliding Window](#7-sliding-window)
 8. [Prefix Sum](#8-prefix-sum)
+9. [Sorting](#9-sorting)
 
 ---
 
@@ -501,4 +502,62 @@ function buildPrefixSums(nums) {
 function rangeSum(prefix, left, right) {
   return prefix[right + 1] - prefix[left];
 }
+```
+
+---
+
+## 9. Sorting
+
+### What & Why
+**Sorting** arranges elements in order so hidden structure pops out immediately:
+- Equal items become **adjacent** (duplicate/anagram checks).
+- Intervals line up by start time (**Merge Intervals**).
+- **Two Pointers** and **Binary Search** become unlocked!
+
+### Sorting Algorithms & Complexities
+
+| Algorithm / Built-in | Avg Time | Worst Time | Extra Space | Stable? | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Python Timsort (`sort` / `sorted`) | `O(n log n)` | `O(n log n)` | `O(n)` | Yes | Hybrid Merge + Insertion sort |
+| Merge Sort | `O(n log n)` | `O(n log n)` | `O(n)` | Yes | Divide & conquer, predictable |
+| Quick Sort | `O(n log n)` | `O(n²)` | `O(log n)` | No | Fast in-place average; bad pivot = `O(n²)` |
+| Counting / Bucket Sort | `O(n + k)` | `O(n + k)` | `O(k)` | Yes | Only when value range `k` is small (`0..2`, `a..z`) |
+
+- **Stability:** A **stable** sort preserves the original relative order of elements that have equal keys (crucial when sorting by a secondary key, then a primary key).
+
+### Python vs. JavaScript Traps
+1. **`nums.sort()` vs `sorted(nums)` (Python):**
+   - `nums.sort()` modifies `nums` **in-place** and returns **`None`**.
+   - `sorted(nums)` leaves `nums` untouched and returns a **new list**.
+2. **JavaScript `.sort()` Default Trap:**
+   - `[10, 2, 1].sort()` converts elements to **strings** → `[1, 10, 2]`! Always pass a comparator: `nums.sort((a, b) => a - b)`.
+
+### Common Interview Patterns
+- **Sort + Greedy / Two Pointers:** Sort inputs so smallest/largest pairs match cleanly.
+- **Interval Sorting:** Sort by `start` (`intervals.sort(key=lambda x: x[0])`), then check `curr_start <= prev_end` and update `prev_end = max(prev_end, curr_end)`.
+- **3-Way Partition (Dutch National Flag):** Sort 3 distinct categories (`0, 1, 2`) in **`O(n)` time, `O(1)` space** in one pass.
+
+### Common Mistakes
+1. Writing `res = nums.sort()` in Python (sets `res = None`!).
+2. Forgetting `max(prev_end, curr_end)` when merging overlapping intervals (e.g., `[1, 10]` followed by `[2, 5]` must stay `[1, 10]`, not shrink to `[1, 5]`!).
+3. Sorting when `O(n)` is required (e.g., *Two Sum* or *Longest Consecutive Sequence*).
+
+### Coding Examples
+**Python**
+```python
+pairs = [(2, 5), (1, 9), (2, 1)]
+pairs.sort(key=lambda x: (x[0], -x[1]))   # Sort by x[0] asc, tie-break x[1] desc
+# Result: [(1, 9), (2, 5), (2, 1)]
+
+# Safe sorting without mutating original:
+sorted_copy = sorted(pairs, key=lambda x: x[1])
+```
+
+**JavaScript**
+```javascript
+const nums = [10, 2, 1];
+nums.sort((a, b) => a - b);                // [1, 2, 10] (numeric, NOT string sort!)
+
+const pairs = [[2, 5], [1, 9], [2, 1]];
+pairs.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
 ```

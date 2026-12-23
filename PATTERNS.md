@@ -30,6 +30,9 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Repeated subarray sum queries `[left .. right]` on a static array | 1D Prefix Sum (`n + 1` Padded) |
 | Compare left-side sum vs right-side sum around index `i` in `O(1)` space | Running Prefix vs Total Sum (`O(1)` Space) |
 | Count/find **subarrays summing to `k`** when **negative numbers** exist | Prefix Sum + HashMap (`curr - k`) |
+| Match elements across two unsorted lists greedily (smallest-to-smallest) | Sort + Greedy Two Pointers |
+| Merge or detect overlapping `[start, end]` intervals | Interval Sorting & Merging (`res[-1]`) |
+| Partition/sort into 3 groups (`< pivot`, `== pivot`, `> pivot`) in 1 pass (`O(1)` space) | 3-Way In-Place Partition (Dutch National Flag) |
 
 ---
 
@@ -717,6 +720,99 @@ for num in nums:
     count += seen.get(curr_sum - k, 0)    # Check BEFORE updating seen
     seen[curr_sum] = seen.get(curr_sum, 0) + 1
 return count
+```
+
+</details>
+
+---
+
+### 25. Sort + Greedy Two Pointers
+- **Topic:** Sorting / Two Pointers
+- **Signal:** Match items from two unsorted arrays (e.g., assign smallest sufficient resource `s[j] >= g[i]`, or pair items without wasting larger capacities).
+- **Mental Model:** *"Sort both arrays first (`O(n log n + m log m)`), then walk `i` and `j` forward together in `O(n + m)`: always satisfy the smallest remaining demand with the smallest valid supply."*
+- **Watch Out:** Total time is **`O(n log n + m log m)`** (dominated by sorting, not the `O(n + m)` scan!).
+- **Problems Solved:**
+  - *Assign Cookies* (LeetCode 455 — Easy)
+- **Similar Problems:**
+  - *Maximum Matching of Players With Trainers* (LeetCode 2410 — almost identical!)
+  - *Boats to Save People* (LeetCode 881 — sort + two pointers from both ends)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+a_sorted, b_sorted = sorted(a), sorted(b)
+i = j = 0
+while i < len(a_sorted) and j < len(b_sorted):
+    if b_sorted[j] >= a_sorted[i]:
+        i += 1
+    j += 1
+return i
+```
+
+</details>
+
+---
+
+### 26. Interval Sorting & Merging (`res[-1]`)
+- **Topic:** Sorting
+- **Signal:** Input is a list of `[start, end]` intervals (unsorted) asking to merge overlaps, count conflicts, or insert a new interval.
+- **Mental Model:** *"Sort by `start` (`key=lambda x: x[0]`). Seed `res = [intervals[0]]`, then compare each `curr` against **`res[-1]`** (NOT `intervals[i+1]` — so 3+ consecutive overlaps merge cleanly!). Overlap iff `curr[0] <= res[-1][1]`, then extend `res[-1][1] = max(res[-1][1], curr[1])`."*
+- **Watch Out:** Never forget `max(prev_end, curr_end)` (handles nested intervals like `[1, 4]` + `[2, 3]`), and guard `len < 2`.
+- **Problems Solved:**
+  - *Merge Intervals* (LeetCode 56 — Medium)
+- **Similar Problems:**
+  - *Insert Interval* (LeetCode 57)
+  - *Non-overlapping Intervals* (LeetCode 435 — sort by `end` time!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+if len(intervals) < 2:
+    return intervals
+
+intervals_sorted = sorted(intervals, key=lambda x: x[0])
+res = [intervals_sorted[0][:]]
+for start, end in intervals_sorted[1:]:
+    if start <= res[-1][1]:
+        res[-1][1] = max(res[-1][1], end)
+    else:
+        res.append([start, end])
+return res
+```
+
+</details>
+
+---
+
+### 27. 3-Way In-Place Partition (Dutch National Flag)
+- **Topic:** Sorting / Two Pointers
+- **Signal:** Sort or partition an array into **3 distinct categories** (`0, 1, 2` or `< pivot, == pivot, > pivot` or `< low, [low..high], > high`) in **one pass** and **`O(1)` extra space**.
+- **Mental Model:** *"Keep 4 zones with `low = 0, mid = 0, high = n - 1` (`while mid <= high:`): `0` swaps with `low` (`low += 1, mid += 1`), `1` just advances `mid += 1`, `2` swaps with `high` (`high -= 1` ONLY — don't advance `mid` because the element from `high` is uninspected!)."*
+- **Watch Out:** Never advance `mid` after swapping with `high`, and always loop `mid <= high` (not `<`) so index `high` still gets inspected.
+- **Problems Solved:**
+  - *Sort Colors* (LeetCode 75 — Medium)
+- **Similar Problems:**
+  - *Partition Array According to Given Pivot* (LeetCode 2161)
+  - *Sort Array By Parity* (LeetCode 905 — simpler 2-way partition)
+  - *3-Way QuickSort* (handles heavy duplicates without degrading to `O(n²)`)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+low, mid, high = 0, 0, len(nums) - 1
+while mid <= high:
+    if nums[mid] == 0:
+        nums[low], nums[mid] = nums[mid], nums[low]
+        low += 1
+        mid += 1
+    elif nums[mid] == 1:
+        mid += 1
+    else:
+        nums[mid], nums[high] = nums[high], nums[mid]
+        high -= 1
 ```
 
 </details>
