@@ -9,12 +9,12 @@
 ## Consistency Metrics
 | Metric | Value |
 | :--- | :--- |
-| Current Study Streak | 9 days |
-| Total Study Days | 9 |
-| Total Problems Attempted | 33 |
-| Total Solved Independently | 29 |
+| Current Study Streak | 10 days |
+| Total Study Days | 10 |
+| Total Problems Attempted | 35 |
+| Total Solved Independently | 31 |
 | Total Topics Covered | 10 |
-| Last Study Date | 2026-12-23 |
+| Last Study Date | 2026-12-24 |
 
 ## Topic Progress
 
@@ -25,9 +25,9 @@
 | Phase 1 | Strings | Comfortable | 4 | 3 | 1 | 0 | High |
 | Phase 1 | HashMap | Comfortable | 3 | 3 | 0 | 0 | High |
 | Phase 1 | HashSet | Comfortable | 3 | 3 | 0 | 0 | High |
-| Phase 2 | Two Pointers | Comfortable | 3 | 3 | 0 | 0 | Medium |
+| Phase 2 | Two Pointers | Comfortable | 4 | 4 | 0 | 0 | High |
 | Phase 2 | Sliding Window | Comfortable | 3 | 3 | 0 | 0 | Medium |
-| Phase 2 | Prefix Sum | Comfortable | 3 | 2 | 1 | 0 | Medium |
+| Phase 2 | Prefix Sum | Comfortable | 4 | 3 | 1 | 0 | High |
 | Phase 2 | Sorting | Comfortable | 3 | 2 | 1 | 0 | Medium |
 | Phase 2 | Binary Search | Comfortable | 4 | 4 | 0 | 0 | High |
 | Phase 3 | Linked List | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -86,6 +86,8 @@
 | 2026-12-23 | Search Insert Position | Binary Search | Lower-Bound Binary Search | Easy | Independent | 0 | O(log n) | Self-caught `target > nums[-1]` edge case with `l < r`; `r = len(nums)` or `l <= r` handles it automatically | No |
 | 2026-12-23 | Search in Rotated Sorted Array | Binary Search | Pivot Binary Search / Sorted Half | Medium | Independent | 0 | O(log n) | Solved via pivot find + 2 binary searches; watch `r = len(nums)` with `l <= r`; requested lower/upper bound practice | Yes |
 | 2026-12-23 | Find First and Last Position of Element in Sorted Array | Binary Search | Lower + Upper Bound | Medium | Independent | 0 | O(log n) | Clean `>=` lower bound & `>` upper bound; can early-return `[-1, -1]` right after `l1` to skip 2nd search & avoid `nums[-1]` at `l2=0` | No |
+| 2026-12-24 | Find the Middle Index in Array | Prefix Sum | Running Prefix vs Total Sum | Easy | Independent | 0 | O(n) | Blind revision solve cleanly with zero bugs (`O(1)` space); no HashMap needed | No |
+| 2026-12-24 | Boats to Save People | Two Pointers | Sort + Greedy Two Pointers | Medium | Independent | 0 | O(n log n) | Blind unseen Medium! Rejected HashMap (`<= limit` vs `== target`), pivoted cleanly to sort + two pointers | No |
 
 ## Spaced Revision Queue
 
@@ -94,7 +96,7 @@
 | Number of Good Pairs (Pair Counting & `i < j` Big-O) | 2026-12-18 | 2026-12-25 | 1 week | Passed 3-day check (`O(n²)` & `k*(k-1)//2 = 6` solid); re-check in 1 week |
 | Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-20 | 2026-12-27 | 1 week | Passed 3-day `ord()` check (`ord(ch) - ord("a")` clean); remind `tuple(freq)` for hashable key; re-check in 1 week |
 | Container With Most Water (Greedy Two Pointers Signal) | 2026-12-21 | 2026-12-28 | 1 week | Passed 2-day check (spotted Two Pointers & sorted x-axis clue); remember run full `left < right` eliminating shorter wall |
-| Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-21 | 2026-12-24 | 3 days | Re-check `total_sum - left_sum - num` pattern & avoiding Python `nums[-1]` wrap-around |
-| Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-21 | 2026-12-24 | 3 days | Re-test spotting `curr_sum - k` + `{0: 1}` base + check-before-insert from scratch |
+| Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check cleanly via LC 1991 (`O(1)` space, zero bugs); re-check in 1 week |
+| Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check (`curr_sum - k`, `{0: 1}`, check-before-insert zero bugs); re-check in 1 week |
 | Sort Colors (Dutch National Flag 3-Way Partition) | 2026-12-23 | 2026-12-26 | 3 days | Practice 3-pointer `low/mid/high` invariant from memory |
 | Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-23 | 2026-12-26 | 3 days | Reinforce lower/upper bound & sorted-half `nums[l] <= nums[m]` check |

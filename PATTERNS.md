@@ -731,14 +731,15 @@ return count
 
 ### 25. Sort + Greedy Two Pointers
 - **Topic:** Sorting / Two Pointers
-- **Signal:** Match items from two unsorted arrays (e.g., assign smallest sufficient resource `s[j] >= g[i]`, or pair items without wasting larger capacities).
-- **Mental Model:** *"Sort both arrays first (`O(n log n + m log m)`), then walk `i` and `j` forward together in `O(n + m)`: always satisfy the smallest remaining demand with the smallest valid supply."*
-- **Watch Out:** Total time is **`O(n log n + m log m)`** (dominated by sorting, not the `O(n + m)` scan!).
+- **Signal:** Match items greedily (`s[j] >= g[i]`), or pair **at most 2 items** under a **`<= limit` inequality** (`== target` → HashMap, `<= limit` → Sort + Two Pointers!).
+- **Mental Model:** *"Sort first (`O(n log n)`). Either walk two arrays forward together (smallest-to-smallest) or converge `left`/`right` on one array (pair heaviest `right` with lightest `left` if `<= limit`, otherwise `right` goes alone)."*
+- **Watch Out:** Total time is **`O(n log n)`** (dominated by sorting, not the `O(n)` scan!). Use `left <= right` when pairing a single array so the final middle item still gets counted.
 - **Problems Solved:**
   - *Assign Cookies* (LeetCode 455 — Easy)
+  - *Boats to Save People* (LeetCode 881 — Medium)
 - **Similar Problems:**
-  - *Maximum Matching of Players With Trainers* (LeetCode 2410 — almost identical!)
-  - *Boats to Save People* (LeetCode 881 — sort + two pointers from both ends)
+  - *Maximum Matching of Players With Trainers* (LeetCode 2410 — almost identical to Assign Cookies)
+  - *Number of Subsequences That Satisfy the Given Sum Condition* (LeetCode 1498 — sort + `left + right <= target`)
 
 <details>
 <summary>Pattern Skeleton (Click to expand)</summary>
