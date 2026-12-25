@@ -36,6 +36,11 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | **Sorted** array asking for exact target index in **`O(log n)`** | Classic Iterative Binary Search |
 | Find **first** position `>= target` / insertion point / first `True` in **`O(log n)`** | Lower-Bound Binary Search (`first >= target`) |
 | Search in a **rotated sorted array** in **`O(log n)`** | Modified Binary Search (Sorted Half / Pivot) |
+| Reverse a singly linked list (or sublist) in-place in `O(1)` space | Iterative Linked List Reversal (`prev, curr, temp`) |
+| Build, merge, or delete nodes where the `head` itself might change or be empty | Dummy Head Node (`dummy.next`) |
+| Detect a cycle or find the middle node of a linked list in **`O(1)` space** | Fast & Slow Pointers (Tortoise & Hare) |
+| Check palindrome or fold/reorder a linked list from both ends (`O(1)` space) | Middle + Reverse Half (Linked List) |
+| Remove or locate the `n`-th node from the **end** of a linked list in **1 pass** | Dummy Node + Fixed-Gap Two Pointers |
 
 ---
 
@@ -915,6 +920,170 @@ while l <= r:
         else:
             r = m - 1
 return -1
+```
+
+</details>
+
+---
+
+### 31. Iterative Linked List Reversal (`prev, curr, temp`)
+- **Topic:** Linked List
+- **Signal:** *"Reverse a linked list"* (whole list, second half for palindrome check, or k-group/sublist) in **`O(1)` extra space**.
+- **Mental Model:** *"No `dummy` needed — start `prev = None, curr = head` (`while curr:`). Save `temp = curr.next`, flip `curr.next = prev`, slide `prev = curr` and `curr = temp`. When `curr` becomes `None`, `prev` sits on the new head!"*
+- **Watch Out:** Never use `dummy` when reversing the whole list (it appends an extra `0`/`None` node to the tail!), never loop `while curr.next:` (skips flipping the last node), and return `prev` (not `curr`, which is `None`).
+- **Problems Solved:**
+  - *Reverse Linked List* (LeetCode 206 — Easy)
+- **Similar Problems:**
+  - *Palindrome Linked List* (LeetCode 234 — find middle + reverse second half!)
+  - *Reverse Linked List II* (LeetCode 92 — reverse between positions `left` and `right`)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+prev, curr = None, head
+while curr:
+    nxt = curr.next
+    curr.next = prev
+    prev = curr
+    curr = nxt
+return prev
+```
+
+</details>
+
+---
+
+### 32. Dummy Head Node (`dummy.next`) + Two-List Merge
+- **Topic:** Linked List
+- **Signal:** Merging lists, deleting nodes (potentially the head!), or building a new list whose final `head` isn't known upfront.
+- **Mental Model:** *"Create `dummy = ListNode()` and `tail = dummy`. Loop `while l1 and l2:` attaching the smaller node to `tail.next`. When one list finishes, splice the entire remaining list in `O(1)` with `tail.next = l1 or l2`, and return `dummy.next`."*
+- **Watch Out:** Never return `dummy` (returns the fake `0` node); always return `dummy.next`.
+- **Problems Solved:**
+  - *Merge Two Sorted Lists* (LeetCode 21 — Easy)
+- **Similar Problems:**
+  - *Remove Nth Node From End of List* (LeetCode 19)
+  - *Add Two Numbers* (LeetCode 2)
+  - *Partition List* (LeetCode 86)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+dummy = ListNode()
+tail = dummy
+while l1 and l2:
+    if l1.val <= l2.val:
+        tail.next = l1
+        l1 = l1.next
+    else:
+        tail.next = l2
+        l2 = l2.next
+    tail = tail.next
+tail.next = l1 or l2            # Attach remaining tail in O(1)
+return dummy.next
+```
+
+</details>
+
+---
+
+### 33. Fast & Slow Pointers (Floyd's Cycle / Middle Node)
+- **Topic:** Linked List
+- **Signal:** *"Detect a cycle in `O(1)` space"*, *"find the middle node"*, or *"find a repeated sequence/cycle"* (even on implicit integer functions like *Happy Number*).
+- **Mental Model:** *"Start `slow = fast = head`. Move `slow` by 1 and `fast` by 2 (`while fast and fast.next:`). If there is a cycle, `fast` closes the gap by 1 node each step inside the loop and is guaranteed to meet `slow` (`slow == fast`)."*
+- **Watch Out:** Always check `fast and fast.next` (not `fast.next` alone!), and check `slow == fast` **after** advancing so they don't match at `head` on step 0.
+- **Problems Solved:**
+  - *Linked List Cycle* (LeetCode 141 — Easy)
+  - *Middle of the Linked List* (LeetCode 876 — Easy)
+- **Similar Problems:**
+  - *Linked List Cycle II* (LeetCode 142 — reset `slow = head`, move both by 1 to find cycle entry!)
+  - *Find the Duplicate Number* (LeetCode 287 — array indices as linked list pointers!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+slow = fast = head
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+    if slow == fast:
+        return True
+return False
+```
+
+</details>
+
+---
+
+### 34. Middle + Reverse Half (Linked List Symmetry)
+- **Topic:** Linked List
+- **Signal:** *"Is this linked list a palindrome?"* or *"pair/fold nodes from the front and back (`O(1)` space)"* (since singly linked lists can't walk backwards!).
+- **Mental Model:** *"Since you can't move a `right` pointer backward in a singly linked list, (1) find the **middle** with `slow`/`fast`, (2) **reverse** the second half in-place (`prev, curr, nxt`), and (3) walk both halves forward together."*
+- **Watch Out:** If reversing the *first* half while `slow/fast` advances, always move `fast = fast.next.next` **before** flipping `slow.next = prev`, and skip the center node on odd lengths (`if fast: curr2 = curr2.next`).
+- **Problems Solved:**
+  - *Palindrome Linked List* (LeetCode 234 — Easy)
+- **Similar Problems:**
+  - *Reorder List* (LeetCode 143 — find middle + reverse 2nd half + interleave merge!)
+  - *Maximum Twin Sum of a Linked List* (LeetCode 2130)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+# Step 1: Find middle
+slow = fast = head
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+# Step 2: Reverse second half from slow
+prev, curr = None, slow
+while curr:
+    nxt = curr.next
+    curr.next = prev
+    prev = curr
+    curr = nxt
+
+# Step 3: Walk first half (head) and reversed second half (prev)
+left, right = head, prev
+while right:
+    if left.val != right.val:
+        return False
+    left = left.next
+    right = right.next
+return True
+```
+
+</details>
+
+---
+
+### 35. Dummy Node + Fixed-Gap Two Pointers (`n`-th From End)
+- **Topic:** Linked List
+- **Signal:** *"Remove/find the `n`-th node from the **end** of a linked list in **1 pass**"* (`O(1)` space, where `n == length` might delete the `head`!).
+- **Mental Model:** *"Start `slow = fast = dummy` (`dummy = ListNode(0, head)`). Advance `fast` by `n` steps first to lock in a fixed `n`-node gap. Then advance both by 1 `while fast.next:` — when `fast` reaches the tail, `slow` sits right **before** the target node (`slow.next = slow.next.next`)."*
+- **Watch Out:** Starting both at `dummy` (not `head`) makes head-deletion (`[1], n = 1` or `[1, 2], n = 2`) work with zero `if n == total:` special cases!
+- **Problems Solved:**
+  - *Remove Nth Node From End of List* (LeetCode 19 — Medium)
+- **Similar Problems:**
+  - *Swapping Nodes in a Linked List* (LeetCode 1721 — exact same fixed-gap trick!)
+  - *Delete the Middle Node of a Linked List* (LeetCode 2095 — `dummy` + `slow/fast` stopping 1 node before middle!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+dummy = ListNode(0, head)
+slow = fast = dummy
+for _ in range(n):
+    fast = fast.next            # Lock in n-node gap
+while fast.next:
+    slow = slow.next
+    fast = fast.next
+slow.next = slow.next.next
+return dummy.next
 ```
 
 </details>

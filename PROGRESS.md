@@ -1,4 +1,4 @@
-# DSA Mentorship Progress Tracker
+1# DSA Mentorship Progress Tracker
 
 - **Goal:** Build strong DSA fundamentals & pattern recognition for coding interviews
 - **Languages:** Python (primary for practice; 7+ yrs Go/TS/JS background) & JavaScript
@@ -9,12 +9,12 @@
 ## Consistency Metrics
 | Metric | Value |
 | :--- | :--- |
-| Current Study Streak | 10 days |
-| Total Study Days | 10 |
-| Total Problems Attempted | 35 |
-| Total Solved Independently | 31 |
-| Total Topics Covered | 10 |
-| Last Study Date | 2026-12-24 |
+| Current Study Streak | 11 days |
+| Total Study Days | 11 |
+| Total Problems Attempted | 41 |
+| Total Solved Independently | 36 |
+| Total Topics Covered | 11 |
+| Last Study Date | 2026-12-25 |
 
 ## Topic Progress
 
@@ -30,7 +30,7 @@
 | Phase 2 | Prefix Sum | Comfortable | 4 | 3 | 1 | 0 | High |
 | Phase 2 | Sorting | Comfortable | 3 | 2 | 1 | 0 | Medium |
 | Phase 2 | Binary Search | Comfortable | 4 | 4 | 0 | 0 | High |
-| Phase 3 | Linked List | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 3 | Linked List | Comfortable | 6 | 5 | 1 | 0 | High |
 | Phase 3 | Stack | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Queue | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Deque | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -88,6 +88,12 @@
 | 2026-12-23 | Find First and Last Position of Element in Sorted Array | Binary Search | Lower + Upper Bound | Medium | Independent | 0 | O(log n) | Clean `>=` lower bound & `>` upper bound; can early-return `[-1, -1]` right after `l1` to skip 2nd search & avoid `nums[-1]` at `l2=0` | No |
 | 2026-12-24 | Find the Middle Index in Array | Prefix Sum | Running Prefix vs Total Sum | Easy | Independent | 0 | O(n) | Blind revision solve cleanly with zero bugs (`O(1)` space); no HashMap needed | No |
 | 2026-12-24 | Boats to Save People | Two Pointers | Sort + Greedy Two Pointers | Medium | Independent | 0 | O(n log n) | Blind unseen Medium! Rejected HashMap (`<= limit` vs `== target`), pivoted cleanly to sort + two pointers | No |
+| 2026-12-24 | Reverse Linked List | Linked List | Iterative Pointer Reversal | Easy | Solved with hint | 1 | O(n) | Core logic right; needed help dropping `dummy`, looping `while curr:` (not `curr.next`), returning `prev` | Yes |
+| 2026-12-24 | Merge Two Sorted Lists | Linked List | Dummy Node / Two-List Merge | Easy | Independent | 0 | O(m + n) | Solved cleanly via iPad box-arrow drawing (`O(1)` space); showed `dummy` + `tail.next = l1 or l2` cleanup | No |
+| 2026-12-24 | Linked List Cycle | Linked List | Fast & Slow Pointers (Floyd's) | Easy | Independent | 0 | O(n) | Built `O(n)` `set(node)` first, then solved `O(1)` space `slow`/`fast` cleanly | No |
+| 2026-12-25 | Middle of the Linked List | Linked List | Fast & Slow Pointers | Easy | Independent | 0 | O(n) | Clean Python 3 `slow`/`fast` returning 2nd middle on even lists in `O(1)` space | No |
+| 2026-12-25 | Palindrome Linked List | Linked List | Fast/Slow + In-Place Reversal | Easy | Independent | 0 | O(n) | Combined fast/slow + reverse 1st half in `O(1)` space; handled odd/even cleanly (`curr2 = curr2.next` avoids 1 extra node) | No |
+| 2026-12-25 | Remove Nth Node From End of List | Linked List | Mid-Jump / Dummy + Fixed-Gap Two Pointers | Medium | Independent | 0 | O(n) | Creative `slow/fast` total + mid-jump (`O(n)` / `O(1)` space); showed classic 1-pass `dummy` + `n`-gap pointer template | No |
 
 ## Spaced Revision Queue
 
@@ -100,3 +106,4 @@
 | Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check (`curr_sum - k`, `{0: 1}`, check-before-insert zero bugs); re-check in 1 week |
 | Sort Colors (Dutch National Flag 3-Way Partition) | 2026-12-23 | 2026-12-26 | 3 days | Practice 3-pointer `low/mid/high` invariant from memory |
 | Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-23 | 2026-12-26 | 3 days | Reinforce lower/upper bound & sorted-half `nums[l] <= nums[m]` check |
+| Reverse Linked List (`prev, curr, temp` pointer reversal) | 2026-12-24 | 2026-12-27 | 3 days | Re-draw 3-node arrow flip (`while curr:`, return `prev`) from scratch |

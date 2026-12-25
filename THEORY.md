@@ -13,6 +13,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 8. [Prefix Sum](#8-prefix-sum)
 9. [Sorting](#9-sorting)
 10. [Binary Search](#10-binary-search)
+11. [Linked List](#11-linked-list)
 
 ---
 
@@ -645,3 +646,81 @@ function binarySearch(nums, target) {
 3. **Rotated Pivot / Min (`first <= nums[-1]`)** — `nums = [4, 5, 6, 7, 0, 1, 2]` (`nums[-1] = 2`)
    - Condition `nums[i] <= 2`: `[False, False, False, False, True, True, True]` → first `True` is index **`4`** (`0`).
    - Note: Here the minimum *must* exist inside the array (`0 .. len(nums) - 1`), so `r = len(nums) - 1` works cleanly!
+
+---
+
+## 11. Linked List
+
+### What & Why
+Think of a **Singly Linked List** like a **scavenger hunt**:
+- Unlike an array (consecutive lockers in memory), each node lives anywhere in memory and holds just two things: a **value (`val`)** and a **pointer (`next`)** to the next node (ending at `None` / `null`).
+- You cannot jump to `node[500]` directly — you must follow `.next` links one by one from `head`.
+
+### Array vs. Singly Linked List Complexities
+
+| Operation | Dynamic Array | Singly Linked List | Why? |
+| :--- | :--- | :--- | :--- |
+| Access `i`-th element | `O(1)` | **`O(n)`** | Must walk `i` `.next` pointers from `head` |
+| Insert / delete at **head** | `O(n)` | **`O(1)`** | Just re-point `new_node.next = head` |
+| Insert / delete given **prev node** | `O(n)` | **`O(1)`** | Re-wire `.next` pointers (no shifting!) |
+| Search by value | `O(n)` | `O(n)` | Linear scan |
+
+- **Space Complexity:** **`O(1)`** extra space when re-wiring existing nodes in-place!
+
+### Core Linked List Patterns
+1. **Iterative Reversal (`prev, curr, nxt`):** Flip `curr.next = prev` after saving `nxt = curr.next`.
+2. **Dummy Head Node (`dummy = ListNode(0, head)`):** Gives a permanent node *before* `head` so deleting, inserting, or building a new head never needs special `if head is None:` edge cases. Return `dummy.next`!
+3. **Fast & Slow Pointers (Tortoise & Hare):** Move `slow` by 1 step and `fast` by 2 steps (`while fast and fast.next:`) to find the middle, detect cycles (`O(1)` space), or keep a fixed `k`-step gap (`Remove Nth From End`).
+
+### Common Mistakes
+1. **Losing the rest of the list:** Setting `curr.next = prev` *before* saving `nxt = curr.next`.
+2. **Null-pointer crash (`NoneType` has no `.next`):** Writing `while fast.next:` when `fast` itself can become `None` (even-length lists!). Always check **`while fast and fast.next:`**.
+3. **Returning `dummy` instead of `dummy.next`** (leaks the fake `0` node into the answer!).
+4. **Creating an accidental cycle** when merging/reordering if the tail node's `.next` isn't cleared or connected cleanly.
+
+### Coding Examples
+**Python**
+```python
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+# 1. Dummy Node pattern: remove all nodes with value == target
+def remove_elements(head, target):
+    dummy = ListNode(0, head)        # Fake node before head
+    curr = dummy
+    while curr.next:
+        if curr.next.val == target:
+            curr.next = curr.next.next  # Skip matching node
+        else:
+            curr = curr.next
+    return dummy.next                # Real head!
+
+# 2. Fast & Slow Pointers: find middle node
+def middle_node(head):
+    slow = fast = head
+    while fast and fast.next:        # Always check fast before fast.next
+        slow = slow.next
+        fast = fast.next.next
+    return slow
+```
+
+**JavaScript**
+```javascript
+class ListNode {
+  constructor(val = 0, next = null) {
+    this.val = val;
+    this.next = next;
+  }
+}
+
+function middleNode(head) {
+  let slow = head, fast = head;
+  while (fast !== null && fast.next !== null) {
+    slow = slow.next;
+    fast = fast.next.next;
+  }
+  return slow;
+}
+```
