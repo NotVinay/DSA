@@ -961,9 +961,9 @@ return prev
 - **Watch Out:** Never return `dummy` (returns the fake `0` node); always return `dummy.next`.
 - **Problems Solved:**
   - *Merge Two Sorted Lists* (LeetCode 21 — Easy)
+  - *Add Two Numbers* (LeetCode 2 — Medium) — *use `while l1 or l2 or carry:` with `dummy`!*
 - **Similar Problems:**
   - *Remove Nth Node From End of List* (LeetCode 19)
-  - *Add Two Numbers* (LeetCode 2)
   - *Partition List* (LeetCode 86)
 
 <details>
@@ -1024,8 +1024,8 @@ return False
 - **Watch Out:** If reversing the *first* half while `slow/fast` advances, always move `fast = fast.next.next` **before** flipping `slow.next = prev`, and skip the center node on odd lengths (`if fast: curr2 = curr2.next`).
 - **Problems Solved:**
   - *Palindrome Linked List* (LeetCode 234 — Easy)
+  - *Reorder List* (LeetCode 143 — Medium)
 - **Similar Problems:**
-  - *Reorder List* (LeetCode 143 — find middle + reverse 2nd half + interleave merge!)
   - *Maximum Twin Sum of a Linked List* (LeetCode 2130)
 
 <details>
