@@ -47,7 +47,7 @@ Always use `PROGRESS.md` (including due spaced-revision items and recent weak sp
 1. **Today's Goal:** What the user will understand/solve by session end.
 2. **Theory:** What, why, how it works, time & space complexity, when to use, common patterns, common mistakes (intuitive first, small examples, not overwhelming).
 3. **Coding Examples:** 1–3 small **Python and JavaScript** snippets explaining key lines.
-4. **Concept Check:** 3–5 short questions (including **1–2 unlabeled Blind Pattern Diagnosis** questions from past topics). **Do NOT reveal answers immediately.** Wait for user answers.
+4. **Concept Check:** 3–5 short questions (including **1–2 unlabeled Blind Pattern Diagnosis** questions from past topics — give ONLY the raw problem statement with zero data-structure or implementation clues). **Do NOT reveal answers immediately.** Wait for user answers.
 5. **Today's LeetCode Practice:** ~2–3 problems (Easy → Easy/Medium/Medium, avoiding LeetCode Premium-locked problems unless requested). For each, list: Problem Name + link/slug, Difficulty, Pattern, Why selected, What to recognize. **Do NOT give solutions upfront.**
 
 If the user returns after skipping several days, give a **lighter comeback session** (quick revision + 1 easy + 1 normal problem) before resuming the roadmap.

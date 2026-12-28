@@ -9,12 +9,12 @@
 ## Consistency Metrics
 | Metric | Value |
 | :--- | :--- |
-| Current Study Streak | 1 day |
-| Total Study Days | 12 |
-| Total Problems Attempted | 43 |
-| Total Solved Independently | 37 |
-| Total Topics Covered | 11 |
-| Last Study Date | 2026-12-27 |
+| Current Study Streak | 2 days |
+| Total Study Days | 13 |
+| Total Problems Attempted | 46 |
+| Total Solved Independently | 40 |
+| Total Topics Covered | 12 |
+| Last Study Date | 2026-12-28 |
 
 ## Topic Progress
 
@@ -31,7 +31,7 @@
 | Phase 2 | Sorting | Comfortable | 3 | 2 | 1 | 0 | Medium |
 | Phase 2 | Binary Search | Comfortable | 4 | 4 | 0 | 0 | High |
 | Phase 3 | Linked List | Comfortable | 8 | 6 | 2 | 0 | High |
-| Phase 3 | Stack | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 3 | Stack | Comfortable | 3 | 3 | 0 | 0 | Medium |
 | Phase 3 | Queue | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 3 | Deque | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Basic Recursion | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -96,17 +96,20 @@
 | 2026-12-25 | Remove Nth Node From End of List | Linked List | Mid-Jump / Dummy + Fixed-Gap Two Pointers | Medium | Independent | 0 | O(n) | Creative `slow/fast` total + mid-jump (`O(n)` / `O(1)` space); showed classic 1-pass `dummy` + `n`-gap pointer template | No |
 | 2026-12-27 | Add Two Numbers | Linked List | Dummy Node + Digit Carry | Medium | Independent | 0 | O(max(m, n)) | Clean `dummy3` + `// 10` & `% 10` carry; `while l1 or l2 or carry:` eliminates `dummy1/2` & trailing `if carry` | No |
 | 2026-12-27 | Reorder List | Linked List | Middle + Reverse + Interleave Merge | Medium | Solved with hint | 1 | O(n) | Initial `i%2` with `left or right` crashed on odd len; fixed cleanly with `while left and right:` + `while right:` | Yes |
+| 2026-12-28 | Valid Parentheses | Stack | Matching / Nesting Stack + HashMap | Easy | Independent | 0 | O(n) | Rejected count HashMap (`([)]` order matters); clean expected-closer push + `return not stack` | No |
+| 2026-12-28 | Min Stack | Stack | Auxiliary State Stack (`min_stack`) | Medium | Independent | 0 | O(1) per op | Clean parallel `min_stack` with `>=` handling duplicate minimums (`[0, 1, 0]`) | No |
+| 2026-12-28 | Daily Temperatures | Stack | Monotonic Decreasing Stack | Medium | Independent | 0 | O(n) | Clean `O(n)` index stack with strict `>` for warmer; remove unused `count = 0` | No |
 
 ## Spaced Revision Queue
 
 | Problem / Concept | Last Attempted | Next Review Due | Interval | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Number of Good Pairs (Pair Counting & `i < j` Big-O) | 2026-12-18 | 2026-12-25 | 1 week | Passed 3-day check (`O(n²)` & `k*(k-1)//2 = 6` solid); re-check in 1 week |
-| Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-20 | 2026-12-27 | 1 week | Passed 3-day `ord()` check (`ord(ch) - ord("a")` clean); remind `tuple(freq)` for hashable key; re-check in 1 week |
+| Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-28 | 2027-01-04 | 1 week | Wrote `ord()` & `tuple(count)` cleanly; re-test with zero implementation clues in 1 week |
 | Container With Most Water (Greedy Two Pointers Signal) | 2026-12-21 | 2026-12-28 | 1 week | Passed 2-day check (spotted Two Pointers & sorted x-axis clue); remember run full `left < right` eliminating shorter wall |
 | Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check cleanly via LC 1991 (`O(1)` space, zero bugs); re-check in 1 week |
 | Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check (`curr_sum - k`, `{0: 1}`, check-before-insert zero bugs); re-check in 1 week |
 | Sort Colors (Dutch National Flag 3-Way Partition) | 2026-12-23 | 2026-12-26 | 3 days | Practice 3-pointer `low/mid/high` invariant from memory |
-| Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-23 | 2026-12-26 | 3 days | Reinforce lower/upper bound & sorted-half `nums[l] <= nums[m]` check |
+| Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-28 | 2026-12-31 | 3 days | Needed help on 1-pass `nums[l] <= nums[m]` logic; re-test 1-pass cleanly in 3 days |
 | Reverse Linked List (`prev, curr, temp` pointer reversal) | 2026-12-27 | 2027-01-03 | 1 week | Wrote `reverseList` cleanly from scratch inside LC 2 draft; re-check in 1 week |
 | Reorder List (Middle + Reverse + Interleave) | 2026-12-27 | 2026-12-30 | 3 days | Practice pair-interleaving (`left.next = right; right.next = nxt1`) without `NoneType` slip |

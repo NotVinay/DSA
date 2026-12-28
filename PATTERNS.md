@@ -41,6 +41,9 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Detect a cycle or find the middle node of a linked list in **`O(1)` space** | Fast & Slow Pointers (Tortoise & Hare) |
 | Check palindrome or fold/reorder a linked list from both ends (`O(1)` space) | Middle + Reverse Half (Linked List) |
 | Remove or locate the `n`-th node from the **end** of a linked list in **1 pass** | Dummy Node + Fixed-Gap Two Pointers |
+| Match nested pairs (`()[]{}`), HTML tags, or undo/cancel most recent item (LIFO) | Matching / Nesting Stack + HashMap |
+| Support `O(1)` `getMin` / `getMax` alongside LIFO `push` and `pop` | Auxiliary State Stack (`min_stack`) |
+| Find the **next greater/smaller** element (or distance `i - prev_i`) for each index | Monotonic Stack (Index Tracking) |
 
 ---
 
@@ -1084,6 +1087,105 @@ while fast.next:
     fast = fast.next
 slow.next = slow.next.next
 return dummy.next
+```
+
+</details>
+
+---
+
+### 36. Matching / Nesting Stack + HashMap
+- **Topic:** Stack
+- **Signal:** Nested pairs (`()[]{}`, tags) or order-sensitive matching where the **most recently opened** unresolved item must close next (so count-only HashMaps fail on `"([)]"`).
+- **Mental Model:** *"Map each opener to its expected closer (or vice versa). Push expected closers onto `stack`; on any closer, fail immediately if `not stack` or `stack.pop() != ch`. End with `return not stack`."*
+- **Watch Out:** Always check `if not stack:` before peeking/popping (handles `"]"`), and never end with `return True` (misses `"((("`).
+- **Problems Solved:**
+  - *Valid Parentheses* (LeetCode 20 — Easy)
+- **Similar Problems:**
+  - *Remove All Adjacent Duplicates In String* (LeetCode 1047)
+  - *Evaluate Reverse Polish Notation* (LeetCode 150)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+pairs = {"(": ")", "[": "]", "{": "}"}
+stack = []
+for ch in s:
+    if ch in pairs:
+        stack.append(pairs[ch])     # Push expected closer
+    elif not stack or stack.pop() != ch:
+        return False
+return not stack
+```
+
+</details>
+
+---
+
+### 37. Auxiliary State Stack (`min_stack` / Frame Snapshots)
+- **Topic:** Stack
+- **Signal:** Design a stack supporting `push`, `pop`, `top`, AND an aggregate like `getMin()` or `getMax()` in **`O(1)` time**.
+- **Mental Model:** *"Keep a parallel `min_stack` (or store `(val, min_so_far)` pairs). On `push(val)`, push to `min_stack` whenever `not min_stack or val <= min_stack[-1]`. On `pop()`, pop from `min_stack` if `val == min_stack[-1]` — automatically restoring the older minimum in `O(1)`."*
+- **Watch Out:** Use **`<=`** (not `<`) when pushing to `min_stack`! If you push `[0, 1, 0]` with `<`, popping the second `0` removes `0` from `min_stack` even though `0` is still at the bottom.
+- **Problems Solved:**
+  - *Min Stack* (LeetCode 155 — Medium)
+- **Similar Problems:**
+  - *Max Stack* (LeetCode 716)
+  - *Design a Stack With Increment Operation* (LeetCode 1381 — lazy increment array!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+class MinStack:
+    def __init__(self):
+        self.stack = []
+        self.min_stack = []
+
+    def push(self, val: int) -> None:
+        self.stack.append(val)
+        if not self.min_stack or val <= self.min_stack[-1]:
+            self.min_stack.append(val)
+
+    def pop(self) -> None:
+        if self.stack.pop() == self.min_stack[-1]:
+            self.min_stack.pop()
+
+    def top(self) -> int:
+        return self.stack[-1]
+
+    def getMin(self) -> int:
+        return self.min_stack[-1]
+```
+
+</details>
+
+---
+
+### 38. Monotonic Stack (Next Greater / Smaller + Index Distance)
+- **Topic:** Stack
+- **Signal:** *"How many days/steps until a warmer/greater/smaller element?"* or *"next greater element to the right/left"* where brute force scans forward (`O(n²)`).
+- **Mental Model:** *"Keep a stack of **indices** whose values stay sorted (decreasing for 'next greater', increasing for 'next smaller'). For each `i, val`: while `stack` is non-empty and `val` beats `nums[stack[-1]]`, pop `prev_i` and record `i - prev_i` (or `val`). Every index enters and leaves the stack at most once → `O(n)`."*
+- **Watch Out:** Store **indices** (not values) when distances are needed, and check strict `>` vs `>=` for ties.
+- **Problems Solved:**
+  - *Daily Temperatures* (LeetCode 739 — Medium)
+- **Similar Problems:**
+  - *Next Greater Element I* (LeetCode 496)
+  - *Online Stock Span* (LeetCode 901)
+  - *Largest Rectangle in Histogram* (LeetCode 84 — Hard, later!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+res = [0] * len(nums)
+stack = []                          # Indices waiting for a greater value
+for i, val in enumerate(nums):
+    while stack and val > nums[stack[-1]]:
+        prev_i = stack.pop()
+        res[prev_i] = i - prev_i    # Or res[prev_i] = val
+    stack.append(i)
+return res
 ```
 
 </details>

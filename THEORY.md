@@ -14,6 +14,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 9. [Sorting](#9-sorting)
 10. [Binary Search](#10-binary-search)
 11. [Linked List](#11-linked-list)
+12. [Stack](#12-stack)
 
 ---
 
@@ -722,5 +723,80 @@ function middleNode(head) {
     fast = fast.next.next;
   }
   return slow;
+}
+```
+
+---
+
+## 12. Stack
+
+### What & Why
+Think of a **stack of plates**: you only place a plate on **top** and take the top plate off — **LIFO (Last-In, First-Out)**.
+In Python (`list`) and JavaScript (`Array`), adding/removing from the **end** (`append`/`pop` in Python, `push`/`pop` in JS) takes **`O(1)`**, giving you an instant, zero-import Stack!
+
+### Operation Complexities
+
+| Operation | Python (`list`) | JavaScript (`Array`) | Time |
+| :--- | :--- | :--- | :--- |
+| Push | `stack.append(x)` | `stack.push(x)` | `O(1)` amortized |
+| Pop | `stack.pop()` | `stack.pop()` | `O(1)` |
+| Peek (Top) | `stack[-1]` | `stack[stack.length - 1]` | `O(1)` |
+| Is Empty | `not stack` | `stack.length === 0` | `O(1)` |
+
+- **Space Complexity:** **`O(n)`** in the worst case.
+
+### Common Interview Patterns (With Examples)
+1. **Matching / Nesting & Adjacent Cancellation:**
+   - Think of nested parentheses `([{}])` like nested folders: you must close `{` before `[` before `(`.
+   - Push openers onto the stack ("waiting to be closed"). When a closer arrives, the **top** of the stack (`stack[-1]`) must be its matching opener; otherwise return `False`.
+2. **Auxiliary State per Stack Frame (Snapshot History):**
+   - Suppose you track `min_val` with one variable: push `5`, push `2` (`min = 2`), then **`pop()`** removes `2` — one variable forgets `5` was the previous min!
+   - Saving a snapshot `(val, min_so_far)` on each push (`[(5, 5), (2, 2), (7, 2)]`) lets `pop()` automatically restore the older minimum in **`O(1)`**.
+3. **Monotonic Stack (Next Greater / Smaller):**
+   - Imagine `[73, 74, 71, 75]` asking *"how many steps until a warmer number?"*
+   - Keep **indices** of unresolved items in a stack whose values stay decreasing: `0 (73)` waits → `1 (74)` pops `0` (distance `1 - 0 = 1`) → `2 (71)` waits behind `74` (`[1, 2]`) → `3 (75)` pops `2` (`3 - 2 = 1`) AND pops `1` (`3 - 1 = 2`). Each index is pushed/popped at most once → **`O(n)`**!
+
+### Common Mistakes (Why They Happen)
+1. **Empty-stack crash (`IndexError`):** If an input starts with `")"` or `"]"`, `stack` is `[]`, so `stack.pop()` or `stack[-1]` crashes. Always check `if not stack:` first.
+2. **Returning `True` instead of `return not stack`:** On input `"((("`, every char is an opener, so the loop finishes without failing — yet unclosed openers are still sitting on the stack!
+3. **Pushing values instead of indices in a Monotonic Stack:** If you push `74` instead of index `1`, when `75` arrives at index `3` you won't know the distance (`3 - 1 = 2`). Pushing **indices** gives you both `i` and `nums[i]`.
+
+### Coding Examples
+**Python 3**
+```python
+# 1. Adjacent duplicate removal ("abbaca" -> "ca")
+def remove_duplicates(s: str) -> str:
+    stack = []
+    for ch in s:
+        if stack and stack[-1] == ch:    # Guard non-empty before peeking stack[-1]!
+            stack.pop()
+        else:
+            stack.append(ch)
+    return "".join(stack)
+
+# 2. Monotonic Decreasing Stack: next greater value for each index
+def next_greater(nums: list[int]) -> list[int]:
+    res = [-1] * len(nums)
+    stack = []                           # Stores indices waiting for a larger value
+    for i, num in enumerate(nums):
+        while stack and nums[stack[-1]] < num:
+            prev_i = stack.pop()
+            res[prev_i] = num
+        stack.append(i)
+    return res
+```
+
+**JavaScript**
+```javascript
+function removeDuplicates(s) {
+  const stack = [];
+  for (const ch of s) {
+    if (stack.length > 0 && stack[stack.length - 1] === ch) {
+      stack.pop();
+    } else {
+      stack.push(ch);
+    }
+  }
+  return stack.join("");
 }
 ```
