@@ -214,8 +214,8 @@ while p2 >= 0:
 - **Watch Out:** Avoid `list(s)` or `s[::-1]` when you only need to **read** characters — both allocate `O(n)` extra space!
 - **Problems Solved:**
   - *Length of Last Word* (LeetCode 58 — Easy)
+  - *Backspace String Compare* (LeetCode 844 — Easy, `O(1)` reverse two-pointer scan)
 - **Similar Problems:**
-  - *Backspace String Compare* (LeetCode 844 — reverse scan handles `#` in `O(1)` space!)
   - *Add Binary* (LeetCode 67 — add digits right-to-left)
 
 <details>
@@ -624,14 +624,14 @@ return False
 ### 21. Variable-Size Sliding Window + HashSet / HashMap
 - **Topic:** Sliding Window
 - **Signal:** *"Longest / shortest contiguous substring or subarray"* satisfying a validity constraint (unique characters, at most `k` distinct, sum `<= target`).
-- **Mental Model:** *"Expand `right` step-by-step. While the window `[left .. right]` is invalid (e.g., `s[right] in seen`), remove `s[left]` and advance `left += 1`. Then add `s[right]` and update `best = max(best, right - left + 1)`."*
-- **Watch Out:** Always shrink via `while` (not `if`) until valid again, and initialize `best = 0` so empty inputs return `0` instead of `-inf`.
+- **Mental Model:** *"For **longest valid**: expand `right`, shrink `while` invalid, update `max` outside. For **shortest valid** (positive numbers): expand `right`, and `while` valid (`curr_sum >= target`), update `min` inside and shrink `left`."*
+- **Watch Out:** Always shrink via `while` (not `if`), initialize `max_len = 0` (`min_len = float("inf")` returning `0` if unchanged), and note Variable Window only works for sums when numbers are **positive**!
 - **Problems Solved:**
   - *Longest Substring Without Repeating Characters* (LeetCode 3 — Medium)
+  - *Minimum Size Subarray Sum* (LeetCode 209 — Medium)
 - **Similar Problems:**
   - *Longest Repeating Character Replacement* (LeetCode 424)
   - *Max Consecutive Ones III* (LeetCode 1004)
-  - *Minimum Size Subarray Sum* (LeetCode 209 — shrink while valid to minimize!)
 
 <details>
 <summary>Pattern Skeleton (Click to expand)</summary>
@@ -898,8 +898,8 @@ return l
 - **Watch Out:** Always use `<=` in `nums[l] <= nums[m]` (handles 2-element slices where `l == m`), and use `r = len(nums) - 1` whenever indexing `nums[m]`.
 - **Problems Solved:**
   - *Search in Rotated Sorted Array* (LeetCode 33 — Medium)
+  - *Find Minimum in Rotated Sorted Array* (LeetCode 153 — Medium)
 - **Similar Problems:**
-  - *Find Minimum in Rotated Sorted Array* (LeetCode 153 — just the pivot-find step!)
   - *Find First and Last Position of Element in Sorted Array* (LeetCode 34 — Lower Bound + Upper Bound)
 
 <details>
