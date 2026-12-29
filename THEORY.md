@@ -15,6 +15,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 10. [Binary Search](#10-binary-search)
 11. [Linked List](#11-linked-list)
 12. [Stack](#12-stack)
+13. [Queue & Deque](#13-queue--deque)
 
 ---
 
@@ -798,5 +799,67 @@ function removeDuplicates(s) {
     }
   }
   return stack.join("");
+}
+```
+
+---
+
+## 13. Queue & Deque
+
+### What & Why
+- A **Queue** is a line at a coffee shop — **FIFO (First-In, First-Out)**: new items join at the back, and items leave from the front.
+- A **Deque (Double-Ended Queue)** lets you push AND pop from **both** the front and the back in **`O(1)`**.
+
+### Why Python `list` Fails as a Queue
+In Python `list`, `q.pop(0)` shifts every remaining element left → **`O(n)`** per dequeue (turning an `O(n)` BFS into `O(n²)`!).
+Python's **`collections.deque`** uses a doubly-linked block structure so both ends run in **`O(1)`**!
+
+### Operation Complexities (`collections.deque`)
+
+| Operation | Python (`deque`) | JavaScript | Time |
+| :--- | :--- | :--- | :--- |
+| Enqueue / Push back | `dq.append(x)` | `arr.push(x)` | `O(1)` |
+| Dequeue / Pop front | `dq.popleft()` | `head++` index pointer *(avoid `shift()`!)* | `O(1)` |
+| Push front | `dq.appendleft(x)` | — *(circular buffer / doubly-linked list)* | `O(1)` |
+| Pop back | `dq.pop()` | `arr.pop()` | `O(1)` |
+| Peek front / back | `dq[0]` / `dq[-1]` | `arr[head]` / `arr[arr.length - 1]` | `O(1)` |
+| Middle index `dq[i]` | `dq[i]` | `arr[i]` *(array only)* | **`O(n)`** on `deque` |
+
+- **Space Complexity:** **`O(n)`** worst case.
+
+### Common Interview Patterns
+1. **FIFO Stream / Time-Window Queue:** Keep arriving events and `popleft()` expired events older than `t - window`.
+2. **BFS (Breadth-First Search):** Process Trees/Graphs level-by-level (shortest unweighted path — coming in Phase 5 & 7!).
+3. **Two-Stack Queue / Circular Ring Buffer:** Simulate FIFO using two LIFO stacks (amortized `O(1)`), or fixed-size array with `(head + size) % capacity` modulo indexing.
+4. **Monotonic Deque:** Keep decreasing indices in a `deque` while popping expired front indices (`dq[0] <= i - k`) to get sliding-window max/min in `O(n)`.
+
+### Common Mistakes
+1. Using `list.pop(0)` or JS `arr.shift()` inside a loop (`O(n²)`!).
+2. Calling `dq.popleft()` or `dq[0]` on an empty deque (`IndexError`!).
+3. Forgetting `% capacity` wrap-around in circular ring buffers.
+
+### Coding Examples
+**Python 3**
+```python
+from collections import deque
+
+dq = deque()
+dq.append(10)          # [10]
+dq.append(20)          # [10, 20]
+dq.appendleft(5)       # [5, 10, 20]
+front = dq.popleft()   # 5 -> deque([10, 20]), O(1)!
+back = dq.pop()        # 20 -> deque([10]), O(1)!
+```
+
+**JavaScript (Fast `O(1)` Queue without `shift()`)**
+```javascript
+class FastQueue {
+  constructor() {
+    this.items = [];
+    this.head = 0;     // Move head forward instead of O(n) arr.shift()
+  }
+  enqueue(x) { this.items.push(x); }
+  dequeue() { return this.head < this.items.length ? this.items[this.head++] : undefined; }
+  size() { return this.items.length - this.head; }
 }
 ```

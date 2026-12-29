@@ -11,9 +11,9 @@
 | :--- | :--- |
 | Current Study Streak | 2 days |
 | Total Study Days | 13 |
-| Total Problems Attempted | 49 |
+| Total Problems Attempted | 52 |
 | Total Solved Independently | 40 |
-| Total Topics Covered | 12 |
+| Total Topics Covered | 14 |
 | Last Study Date | 2026-12-28 |
 
 ## Topic Progress
@@ -31,9 +31,9 @@
 | Phase 2 | Sorting | Comfortable | 3 | 2 | 1 | 0 | Medium |
 | Phase 2 | Binary Search | Comfortable | 5 | 4 | 1 | 0 | Medium |
 | Phase 3 | Linked List | Comfortable | 8 | 6 | 2 | 0 | High |
-| Phase 3 | Stack | Comfortable | 3 | 3 | 0 | 0 | Medium |
-| Phase 3 | Queue | Not Started | 0 | 0 | 0 | 0 | Low |
-| Phase 3 | Deque | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 3 | Stack | Comfortable | 3 | 3 | 0 | 0 | High |
+| Phase 3 | Queue | Practicing | 3 | 0 | 2 | 1 | Medium |
+| Phase 3 | Deque | Learning | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Basic Recursion | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Recursion Trees | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Backtracking Fundamentals | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -102,13 +102,16 @@
 | 2026-12-29 | Backspace String Compare | Two Pointers | Reverse Scan (`O(1)` Space) | Easy | Solved with hint | 1 | O(n + m) | Chose `O(1)` reverse scan over `O(n+m)` Stack; hit `r1==-1` Python `[-1]` wrap bug; put `r1 < 0 or r2 < 0` above compare | No |
 | 2026-12-29 | Minimum Size Subarray Sum | Sliding Window | Variable Window (Minimize) | Medium | Solved with hint | 1 | O(n) | Built `O(n log n)` Prefix+BS & `O(n)` Prefix+Window; drop `prefix` array for `O(1)` space; read full prompt first | Yes |
 | 2026-12-29 | Find Minimum in Rotated Sorted Array | Binary Search | Modified Binary Search (Pivot / Lower Bound) | Medium | Solved with hint | 1 | O(log n) | Fixed `<` range bug to `nums[l] > nums[m]` / `nums[m] > nums[r]`; `while l < r: nums[m] <= nums[r]` is even shorter | No |
+| 2026-12-29 | Number of Recent Calls | Queue | FIFO Sliding Time Window | Easy | Solved with hint | 1 | O(1) amortized | Used `if` instead of `while` on `popleft()` eviction; great catch on `<=3001` bounded `O(1)` space | No |
+| 2026-12-29 | Implement Queue using Stacks | Queue | Two-Stack Amortized `O(1)` Queue | Easy | Solved with hint | 1 | O(1) amortized | Initial `self.head` used random indexing; clean `in_stack`/`out_stack` pour when empty (`self.peek()` avoids duplicate pour) | Yes |
+| 2026-12-29 | Design Circular Queue | Queue | Fixed-Capacity Ring Buffer (`% k`) | Medium | Needed solution | 0 | O(1) per op | Referred to articles for `-1` ring buffer logic; watch `&` vs `and` in Python; `head + count` avoids `-1` cases | Yes |
 
 ## Spaced Revision Queue
 
 | Problem / Concept | Last Attempted | Next Review Due | Interval | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Number of Good Pairs (Pair Counting & `i < j` Big-O) | 2026-12-18 | 2026-12-25 | 1 week | Passed 3-day check (`O(n²)` & `k*(k-1)//2 = 6` solid); re-check in 1 week |
-| Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-28 | 2027-01-04 | 1 week | Wrote `ord()` & `tuple(count)` cleanly; re-test with zero implementation clues in 1 week |
+| Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-29 | 2027-01-12 | 2 weeks | Passed 0-clue check cleanly from scratch; re-check in 2 weeks |
 | Container With Most Water (Greedy Two Pointers Signal) | 2026-12-21 | 2026-12-28 | 1 week | Passed 2-day check (spotted Two Pointers & sorted x-axis clue); remember run full `left < right` eliminating shorter wall |
 | Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check cleanly via LC 1991 (`O(1)` space, zero bugs); re-check in 1 week |
 | Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check (`curr_sum - k`, `{0: 1}`, check-before-insert zero bugs); re-check in 1 week |
@@ -116,5 +119,7 @@
 | Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-28 | 2026-12-31 | 3 days | Needed help on 1-pass `nums[l] <= nums[m]` logic; re-test 1-pass cleanly in 3 days |
 | Reverse Linked List (`prev, curr, temp` pointer reversal) | 2026-12-27 | 2027-01-03 | 1 week | Wrote `reverseList` cleanly from scratch inside LC 2 draft; re-check in 1 week |
 | Reorder List (Middle + Reverse + Interleave) | 2026-12-27 | 2026-12-30 | 3 days | Practice pair-interleaving (`left.next = right; right.next = nxt1`) without `NoneType` slip |
-| Daily Temperatures (Monotonic Stack) | 2026-12-28 | 2026-12-31 | 3 days | Test Monotonic Stack cold on an unseen unlabeled problem |
+| Daily Temperatures (Monotonic Stack) | 2026-12-29 | 2027-01-05 | 1 week | Passed 0-clue Monotonic Stack check cleanly from scratch; re-check in 1 week |
 | Minimum Size Subarray Sum (Minimize Sliding Window) | 2026-12-29 | 2027-01-01 | 3 days | Practice `O(1)` space shrink-while-valid (`curr_sum >= target`) & careful prompt reading |
+| Implement Queue using Stacks (`in_stack` / `out_stack`) | 2026-12-29 | 2027-01-01 | 3 days | Re-verify pouring only when `out_stack` is empty using pure stack ops |
+| Design Circular Queue (Ring Buffer `% k`) | 2026-12-29 | 2027-01-01 | 3 days | Re-implement cleanly from scratch (try `head + count` to avoid `-1` special cases) |

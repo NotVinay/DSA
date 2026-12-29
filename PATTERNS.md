@@ -44,6 +44,9 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Match nested pairs (`()[]{}`), HTML tags, or undo/cancel most recent item (LIFO) | Matching / Nesting Stack + HashMap |
 | Support `O(1)` `getMin` / `getMax` alongside LIFO `push` and `pop` | Auxiliary State Stack (`min_stack`) |
 | Find the **next greater/smaller** element (or distance `i - prev_i`) for each index | Monotonic Stack (Index Tracking) |
+| Maintain active events inside a **rolling time window** (`[t - W, t]`) | FIFO Queue Sliding Time Window |
+| Simulate FIFO queue using two LIFO stacks in **amortized `O(1)`** | Two-Stack Amortized `O(1)` Queue |
+| Fixed-capacity queue/buffer reusing freed slots without shifting (`O(1)` worst-case) | Fixed-Capacity Ring Buffer (`% k`) |
 
 ---
 
@@ -1186,6 +1189,122 @@ for i, val in enumerate(nums):
         res[prev_i] = i - prev_i    # Or res[prev_i] = val
     stack.append(i)
 return res
+```
+
+</details>
+
+---
+
+### 39. FIFO Queue Sliding Time Window
+- **Topic:** Queue
+- **Signal:** Strictly increasing stream of timestamps/events asking *"how many occurred in the last `W` ms/seconds?"*
+- **Mental Model:** *"Append each incoming event `t` to a `collections.deque`. Evict expired events from the front using **`while` (not `if`!)** while `q and t - q[0] > W`, then return `len(q)`."*
+- **Watch Out:** Never use `if` instead of `while` — a single jump in `t` can expire *multiple* old entries at once! Also use `deque.popleft()` (`O(1)`), not `list.pop(0)` (`O(n)`).
+- **Problems Solved:**
+  - *Number of Recent Calls* (LeetCode 933 — Easy)
+- **Similar Problems:**
+  - *Logger Rate Limiter* (LeetCode 359)
+  - *Moving Average from Data Stream* (LeetCode 346 — fixed-size `deque` + running sum!)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+from collections import deque
+
+class RollingWindowCounter:
+    def __init__(self, window: int):
+        self.q = deque()
+        self.window = window
+
+    def add(self, t: int) -> int:
+        self.q.append(t)
+        while self.q and t - self.q[0] > self.window:   # MUST be while, not if!
+            self.q.popleft()
+        return len(self.q)
+```
+
+</details>
+
+---
+
+### 40. Two-Stack Amortized `O(1)` Queue (`in_stack` → `out_stack`)
+- **Topic:** Queue / Stack
+- **Signal:** *"Implement a FIFO Queue using only standard LIFO Stack operations in amortized `O(1)`."*
+- **Mental Model:** *"Keep `in_stack` for `push` (`O(1)`) and `out_stack` for `pop`/`peek`. Only pour `in_stack → out_stack` when `out_stack` is empty — reversing LIFO twice restores FIFO, and every element transfers at most once → `O(1)` amortized."*
+- **Watch Out:** Never use random indexing (`stack[head]`), never pour while `out_stack` still has items (breaks FIFO order!), and check `not in_stack and not out_stack` for `empty()`.
+- **Problems Solved:**
+  - *Implement Queue using Stacks* (LeetCode 232 — Easy)
+- **Similar Problems:**
+  - *Implement Stack using Queues* (LeetCode 225)
+  - *Min Stack* (LeetCode 155)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+class MyQueue:
+    def __init__(self):
+        self.in_stack = []
+        self.out_stack = []
+
+    def push(self, x: int) -> None:
+        self.in_stack.append(x)
+
+    def pop(self) -> int:
+        self.peek()                     # Reuse peek's pour logic
+        return self.out_stack.pop()
+
+    def peek(self) -> int:
+        if not self.out_stack:
+            while self.in_stack:
+                self.out_stack.append(self.in_stack.pop())
+        return self.out_stack[-1]
+
+    def empty(self) -> bool:
+        return not self.in_stack and not self.out_stack
+```
+
+</details>
+
+---
+
+### 41. Fixed-Capacity Ring Buffer (`% k`)
+- **Topic:** Queue / Deque
+- **Signal:** Fixed capacity `k`, strict **`O(1)` worst-case** per operation without dynamic resizing or built-in `deque`.
+- **Mental Model:** *"Allocate `[0] * k` once and track `head = 0` and `count = 0`. Then `tail` (next write slot) is always `(head + count) % k`, `rear` item is at `(head + count - 1) % k`, and `deQueue` simply advances `head = (head + 1) % k` and `count -= 1` — zero `-1` sentinel edge cases!"*
+- **Watch Out:** Never use bitwise `&` instead of logical `and` in Python, and remember `count == 0` / `count == k` avoids `front == rear` full-vs-empty ambiguity.
+- **Problems Solved:**
+  - *Design Circular Queue* (LeetCode 622 — Medium)
+- **Similar Problems:**
+  - *Design Circular Deque* (LeetCode 641)
+  - *Moving Average from Data Stream* (LeetCode 346)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+class RingBuffer:
+    def __init__(self, k: int):
+        self.arr = [0] * k
+        self.head = 0
+        self.count = 0
+        self.k = k
+
+    def enqueue(self, value: int) -> bool:
+        if self.count == self.k:
+            return False
+        tail = (self.head + self.count) % self.k
+        self.arr[tail] = value
+        self.count += 1
+        return True
+
+    def dequeue(self) -> bool:
+        if self.count == 0:
+            return False
+        self.head = (self.head + 1) % self.k
+        self.count -= 1
+        return True
 ```
 
 </details>
