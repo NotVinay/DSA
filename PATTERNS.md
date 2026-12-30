@@ -48,6 +48,7 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Simulate FIFO queue using two LIFO stacks in **amortized `O(1)`** | Two-Stack Amortized `O(1)` Queue |
 | Fixed-capacity queue/buffer reusing freed slots without shifting (`O(1)` worst-case) | Fixed-Capacity Ring Buffer (`% k`) |
 | Invert a round-robin / card-reveal simulation using both ends of a queue | Reverse Simulation with Deque |
+| Simulate turn-based elimination / round-robin rounds (`popleft` + re-enqueue) | Queue Round-Robin Simulation |
 
 ---
 
@@ -1334,6 +1335,40 @@ for val in sorted(items, reverse=True):
         dq.appendleft(dq.pop())     # Undo "move top to bottom"
     dq.appendleft(val)              # Undo "reveal top"
 return list(dq)
+```
+
+</details>
+
+---
+
+### 43. Queue Round-Robin Simulation (Pending Bans / Two-Queue Indices)
+- **Topic:** Queue
+- **Signal:** Circular turn-based elimination or round-robin line (`popleft()`, act, re-enqueue at back if still active) where order across rounds matters (so simple counting fails!).
+- **Mental Model:** *"Two clean `O(n)` ways: (1) Single `deque` + `bans` counter (active item issues a pending ban against the next opponent and re-enqueues itself; win early if `len(dq) == 0` or `bans[opp] >= len(dq)`), OR (2) Two `deque`s storing indices (`r_q`, `d_q`) — compare `r_q[0]` vs `d_q[0]` and re-enqueue `winner_idx + n`."*
+- **Watch Out:** Always check if a problem only needs `deque` rotation vs when order doesn't matter (`O(n)`/`O(1)` counting shortcut!).
+- **Problems Solved:**
+  - *Time Needed to Buy Tickets* (LeetCode 2073 — Easy)
+  - *Dota2 Senate* (LeetCode 649 — Medium)
+- **Similar Problems:**
+  - *Find the Winner of the Circular Game* (LeetCode 1823)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+from collections import deque
+
+# Two-Queue Index Simulation:
+r_q = deque(i for i, c in enumerate(senate) if c == "R")
+d_q = deque(i for i, c in enumerate(senate) if c == "D")
+n = len(senate)
+while r_q and d_q:
+    r, d = r_q.popleft(), d_q.popleft()
+    if r < d:
+        r_q.append(r + n)       # R acts first, re-enters next round
+    else:
+        d_q.append(d + n)
+return "Radiant" if r_q else "Dire"
 ```
 
 </details>

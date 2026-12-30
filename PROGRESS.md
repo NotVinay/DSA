@@ -11,8 +11,8 @@
 | :--- | :--- |
 | Current Study Streak | 4 days |
 | Total Study Days | 15 |
-| Total Problems Attempted | 54 |
-| Total Solved Independently | 42 |
+| Total Problems Attempted | 57 |
+| Total Solved Independently | 45 |
 | Total Topics Covered | 14 |
 | Last Study Date | 2026-12-30 |
 
@@ -32,7 +32,7 @@
 | Phase 2 | Binary Search | Comfortable | 5 | 4 | 1 | 0 | Medium |
 | Phase 3 | Linked List | Comfortable | 8 | 6 | 2 | 0 | High |
 | Phase 3 | Stack | Comfortable | 3 | 3 | 0 | 0 | High |
-| Phase 3 | Queue | Practicing | 3 | 0 | 2 | 1 | Medium |
+| Phase 3 | Queue | Comfortable | 6 | 3 | 2 | 1 | High |
 | Phase 3 | Deque | Comfortable | 2 | 2 | 0 | 0 | High |
 | Phase 4 | Basic Recursion | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Recursion Trees | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -107,6 +107,9 @@
 | 2026-12-29 | Design Circular Queue | Queue | Fixed-Capacity Ring Buffer (`% k`) | Medium | Needed solution | 0 | O(1) per op | Referred to articles for `-1` ring buffer logic; watch `&` vs `and` in Python; `head + count` avoids `-1` cases | Yes |
 | 2026-12-30 | Design Circular Deque | Deque | Fixed-Capacity Ring Buffer (`% k`) | Medium | Independent | 0 | O(1) per op | Nailed from scratch! Fixed `and`, `_prevIndex` `(i-1)%k`; note `(i-1+k)%k` in Go/JS | No |
 | 2026-12-30 | Reveal Cards In Increasing Order | Deque | Reverse Simulation (`deque`) | Medium | Independent | 0 | O(n log n) | Reverse-engineered steps on iPad cleanly (`pop()` -> `appendleft()`); `if dq:` trims `if/else` | No |
+| 2026-12-30 | Number of Students Unable to Eat Lunch | Queue | FIFO Queue Rotation / Counting (`O(n)`) | Easy | Independent | 0 | O(n²) | Clean `deque` rotation with `l = len(dq)` guard; noted `O(n)` / `O(1)` frequency count optimization | No |
+| 2026-12-30 | Time Needed to Buy Tickets | Queue | Round-Robin Queue Simulation / Math (`O(n)`) | Easy | Independent | 0 | O(n * m) | Clever `(k - 1) % len(dq)` index tracking; showed `O(n)`/`O(1)` single-pass `min` shortcut | No |
+| 2026-12-30 | Dota2 Senate | Queue | Round-Robin Simulation (Pending Bans) | Medium | Independent | 0 | O(n) | Original single-`deque` + floating `bans` + `bans[opp] >= len(dq)` early-win proof! | No |
 
 ## Spaced Revision Queue
 
