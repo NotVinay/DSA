@@ -47,6 +47,7 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Maintain active events inside a **rolling time window** (`[t - W, t]`) | FIFO Queue Sliding Time Window |
 | Simulate FIFO queue using two LIFO stacks in **amortized `O(1)`** | Two-Stack Amortized `O(1)` Queue |
 | Fixed-capacity queue/buffer reusing freed slots without shifting (`O(1)` worst-case) | Fixed-Capacity Ring Buffer (`% k`) |
+| Invert a round-robin / card-reveal simulation using both ends of a queue | Reverse Simulation with Deque |
 
 ---
 
@@ -1273,11 +1274,11 @@ class MyQueue:
 - **Topic:** Queue / Deque
 - **Signal:** Fixed capacity `k`, strict **`O(1)` worst-case** per operation without dynamic resizing or built-in `deque`.
 - **Mental Model:** *"Allocate `[0] * k` once and track `head = 0` and `count = 0`. Then `tail` (next write slot) is always `(head + count) % k`, `rear` item is at `(head + count - 1) % k`, and `deQueue` simply advances `head = (head + 1) % k` and `count -= 1` — zero `-1` sentinel edge cases!"*
-- **Watch Out:** Never use bitwise `&` instead of logical `and` in Python, and remember `count == 0` / `count == k` avoids `front == rear` full-vs-empty ambiguity.
+- **Watch Out:** Never use bitwise `&` instead of logical `and` in Python, remember `count == 0` / `count == k` avoids `front == rear` ambiguity, and in Go/JS/C++ use `(i - 1 + k) % k` because negative `%` stays negative!
 - **Problems Solved:**
   - *Design Circular Queue* (LeetCode 622 — Medium)
+  - *Design Circular Deque* (LeetCode 641 — Medium)
 - **Similar Problems:**
-  - *Design Circular Deque* (LeetCode 641)
   - *Moving Average from Data Stream* (LeetCode 346)
 
 <details>
@@ -1305,6 +1306,34 @@ class RingBuffer:
         self.head = (self.head + 1) % self.k
         self.count -= 1
         return True
+```
+
+</details>
+
+---
+
+### 42. Reverse Simulation with Deque (`pop()` → `appendleft()`)
+- **Topic:** Deque / Sorting
+- **Signal:** *"Construct an initial ordering that produces a sorted/target output after repeated pop-front + rotate-to-back steps."*
+- **Mental Model:** *"Instead of guessing the start state, sort the target output in **reverse** and undo each step backwards with a `deque`: before placing the next item at the front (`appendleft(x)`), pull the back item back to the front (`appendleft(dq.pop())`)."*
+- **Problems Solved:**
+  - *Reveal Cards In Increasing Order* (LeetCode 950 — Medium)
+- **Similar Problems:**
+  - *Dota2 Senate* (LeetCode 649 — round-robin simulation with queues)
+  - *Time Needed to Buy Tickets* (LeetCode 2073)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+from collections import deque
+
+dq = deque()
+for val in sorted(items, reverse=True):
+    if dq:
+        dq.appendleft(dq.pop())     # Undo "move top to bottom"
+    dq.appendleft(val)              # Undo "reveal top"
+return list(dq)
 ```
 
 </details>

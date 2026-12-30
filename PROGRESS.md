@@ -2,19 +2,19 @@
 
 - **Goal:** Build strong DSA fundamentals & pattern recognition for coding interviews
 - **Languages:** Python (primary for practice; 7+ yrs Go/TS/JS background) & JavaScript
-- **Current Phase:** Phase 3 — Basic Data Structures (Phase 1 & 2 Complete!)
+- **Current Phase:** Phase 4 — Recursion (Phase 1, 2 & 3 Complete!)
 - **Current Difficulty Level:** Week 1–2 (Mostly Easy)
 - **Start Date:** 2026-12-15
 
 ## Consistency Metrics
 | Metric | Value |
 | :--- | :--- |
-| Current Study Streak | 2 days |
-| Total Study Days | 13 |
-| Total Problems Attempted | 52 |
-| Total Solved Independently | 40 |
+| Current Study Streak | 4 days |
+| Total Study Days | 15 |
+| Total Problems Attempted | 54 |
+| Total Solved Independently | 42 |
 | Total Topics Covered | 14 |
-| Last Study Date | 2026-12-28 |
+| Last Study Date | 2026-12-30 |
 
 ## Topic Progress
 
@@ -33,7 +33,7 @@
 | Phase 3 | Linked List | Comfortable | 8 | 6 | 2 | 0 | High |
 | Phase 3 | Stack | Comfortable | 3 | 3 | 0 | 0 | High |
 | Phase 3 | Queue | Practicing | 3 | 0 | 2 | 1 | Medium |
-| Phase 3 | Deque | Learning | 0 | 0 | 0 | 0 | Low |
+| Phase 3 | Deque | Comfortable | 2 | 2 | 0 | 0 | High |
 | Phase 4 | Basic Recursion | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Recursion Trees | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Backtracking Fundamentals | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -105,6 +105,8 @@
 | 2026-12-29 | Number of Recent Calls | Queue | FIFO Sliding Time Window | Easy | Solved with hint | 1 | O(1) amortized | Used `if` instead of `while` on `popleft()` eviction; great catch on `<=3001` bounded `O(1)` space | No |
 | 2026-12-29 | Implement Queue using Stacks | Queue | Two-Stack Amortized `O(1)` Queue | Easy | Solved with hint | 1 | O(1) amortized | Initial `self.head` used random indexing; clean `in_stack`/`out_stack` pour when empty (`self.peek()` avoids duplicate pour) | Yes |
 | 2026-12-29 | Design Circular Queue | Queue | Fixed-Capacity Ring Buffer (`% k`) | Medium | Needed solution | 0 | O(1) per op | Referred to articles for `-1` ring buffer logic; watch `&` vs `and` in Python; `head + count` avoids `-1` cases | Yes |
+| 2026-12-30 | Design Circular Deque | Deque | Fixed-Capacity Ring Buffer (`% k`) | Medium | Independent | 0 | O(1) per op | Nailed from scratch! Fixed `and`, `_prevIndex` `(i-1)%k`; note `(i-1+k)%k` in Go/JS | No |
+| 2026-12-30 | Reveal Cards In Increasing Order | Deque | Reverse Simulation (`deque`) | Medium | Independent | 0 | O(n log n) | Reverse-engineered steps on iPad cleanly (`pop()` -> `appendleft()`); `if dq:` trims `if/else` | No |
 
 ## Spaced Revision Queue
 
