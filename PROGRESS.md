@@ -3,18 +3,18 @@
 - **Goal:** Build strong DSA fundamentals & pattern recognition for coding interviews
 - **Languages:** Python (primary for practice; 7+ yrs Go/TS/JS background) & JavaScript
 - **Current Phase:** Phase 4 — Recursion (Phase 1, 2 & 3 Complete!)
-- **Current Difficulty Level:** Week 1–2 (Mostly Easy)
+- **Current Difficulty Level:** Week 3 (Easy/Medium + Medium)
 - **Start Date:** 2026-12-15
 
 ## Consistency Metrics
 | Metric | Value |
 | :--- | :--- |
-| Current Study Streak | 4 days |
-| Total Study Days | 15 |
-| Total Problems Attempted | 57 |
-| Total Solved Independently | 45 |
-| Total Topics Covered | 14 |
-| Last Study Date | 2026-12-30 |
+| Current Study Streak | 6 days |
+| Total Study Days | 17 |
+| Total Problems Attempted | 60 |
+| Total Solved Independently | 46 |
+| Total Topics Covered | 15 |
+| Last Study Date | 2027-01-01 |
 
 ## Topic Progress
 
@@ -29,12 +29,12 @@
 | Phase 2 | Sliding Window | Comfortable | 4 | 3 | 1 | 0 | Medium |
 | Phase 2 | Prefix Sum | Comfortable | 4 | 3 | 1 | 0 | High |
 | Phase 2 | Sorting | Comfortable | 3 | 2 | 1 | 0 | Medium |
-| Phase 2 | Binary Search | Comfortable | 5 | 4 | 1 | 0 | Medium |
+| Phase 2 | Binary Search | Comfortable | 5 | 4 | 1 | 0 | High |
 | Phase 3 | Linked List | Comfortable | 8 | 6 | 2 | 0 | High |
 | Phase 3 | Stack | Comfortable | 3 | 3 | 0 | 0 | High |
 | Phase 3 | Queue | Comfortable | 6 | 3 | 2 | 1 | High |
 | Phase 3 | Deque | Comfortable | 2 | 2 | 0 | 0 | High |
-| Phase 4 | Basic Recursion | Not Started | 0 | 0 | 0 | 0 | Low |
+| Phase 4 | Basic Recursion | Comfortable | 3 | 1 | 2 | 0 | Medium |
 | Phase 4 | Recursion Trees | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 4 | Backtracking Fundamentals | Not Started | 0 | 0 | 0 | 0 | Low |
 | Phase 5 | Binary Trees | Not Started | 0 | 0 | 0 | 0 | Low |
@@ -110,6 +110,9 @@
 | 2026-12-30 | Number of Students Unable to Eat Lunch | Queue | FIFO Queue Rotation / Counting (`O(n)`) | Easy | Independent | 0 | O(n²) | Clean `deque` rotation with `l = len(dq)` guard; noted `O(n)` / `O(1)` frequency count optimization | No |
 | 2026-12-30 | Time Needed to Buy Tickets | Queue | Round-Robin Queue Simulation / Math (`O(n)`) | Easy | Independent | 0 | O(n * m) | Clever `(k - 1) % len(dq)` index tracking; showed `O(n)`/`O(1)` single-pass `min` shortcut | No |
 | 2026-12-30 | Dota2 Senate | Queue | Round-Robin Simulation (Pending Bans) | Medium | Independent | 0 | O(n) | Original single-`deque` + floating `bans` + `bans[opp] >= len(dq)` early-win proof! | No |
+| 2026-12-31 | Fibonacci Number | Basic Recursion | Two-Branch Recursion | Easy | Independent | 0 | O(2^n) | Clean recursive code; thought time was `O(2n-1)` instead of `O(2^n)` exponential (stack space is `O(n)`) | Yes |
+| 2026-12-31 | Power of Two | Basic Recursion | Halving Recursion (`O(log n)`) | Easy | Solved with hint | 1 | O(log n) | Missing `n <= 0` base case caused `n = 0` `RecursionError`; use `n // 2` not `n / 2`; `n > 0 and n & (n-1) == 0` is `O(1)` | No |
+| 2027-01-01 | Pow(x, n) | Basic Recursion | Fast Exponentiation (`O(log n)`) | Medium | Solved with hint | 1 | O(log n) | Fixed duplicate-call `O(n)` timeout using `myPow(..., 2)`; missing `n == 0` guard caused `RecursionError` & `1/0.0`; prefer `half = ...; half * half` | Yes |
 
 ## Spaced Revision Queue
 
@@ -119,12 +122,14 @@
 | Group Anagrams (`ord()` & 26-letter ASCII key) | 2026-12-29 | 2027-01-12 | 2 weeks | Passed 0-clue check cleanly from scratch; re-check in 2 weeks |
 | Container With Most Water (Greedy Two Pointers Signal) | 2026-12-21 | 2026-12-28 | 1 week | Passed 2-day check (spotted Two Pointers & sorted x-axis clue); remember run full `left < right` eliminating shorter wall |
 | Find Pivot Index (`O(1)` Running Prefix vs Total Sum) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check cleanly via LC 1991 (`O(1)` space, zero bugs); re-check in 1 week |
-| Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-24 | 2026-12-31 | 1 week | Passed 3-day blind check (`curr_sum - k`, `{0: 1}`, check-before-insert zero bugs); re-check in 1 week |
+| Subarray Sum Equals K (Prefix Sum + HashMap) | 2026-12-31 | 2027-01-14 | 2 weeks | Passed 1-week 0-clue check cleanly (`seen = {0: 1}`, `curr_sum - k`); use running `curr_sum` var; re-check in 2 weeks |
 | Sort Colors (Dutch National Flag 3-Way Partition) | 2026-12-23 | 2026-12-26 | 3 days | Practice 3-pointer `low/mid/high` invariant from memory |
-| Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-28 | 2026-12-31 | 3 days | Needed help on 1-pass `nums[l] <= nums[m]` logic; re-test 1-pass cleanly in 3 days |
+| Search in Rotated Sorted Array (1-Pass & Pivot Lower Bound) | 2026-12-31 | 2027-01-07 | 1 week | Nailed 1-pass `nums[l] <= nums[m]` cleanly! Re-check in 1 week |
 | Reverse Linked List (`prev, curr, temp` pointer reversal) | 2026-12-27 | 2027-01-03 | 1 week | Wrote `reverseList` cleanly from scratch inside LC 2 draft; re-check in 1 week |
 | Reorder List (Middle + Reverse + Interleave) | 2026-12-27 | 2026-12-30 | 3 days | Practice pair-interleaving (`left.next = right; right.next = nxt1`) without `NoneType` slip |
 | Daily Temperatures (Monotonic Stack) | 2026-12-29 | 2027-01-05 | 1 week | Passed 0-clue Monotonic Stack check cleanly from scratch; re-check in 1 week |
 | Minimum Size Subarray Sum (Minimize Sliding Window) | 2026-12-29 | 2027-01-01 | 3 days | Practice `O(1)` space shrink-while-valid (`curr_sum >= target`) & careful prompt reading |
 | Implement Queue using Stacks (`in_stack` / `out_stack`) | 2026-12-29 | 2027-01-01 | 3 days | Re-verify pouring only when `out_stack` is empty using pure stack ops |
 | Design Circular Queue (Ring Buffer `% k`) | 2026-12-29 | 2027-01-01 | 3 days | Re-implement cleanly from scratch (try `head + count` to avoid `-1` special cases) |
+| Fibonacci Recursion Complexity (`O(2^n)` time vs `O(n)` stack) | 2026-12-31 | 2027-01-03 | 3 days | Verify branching recursion time (`O(branches^depth)`) vs active path stack space (`O(depth)`) |
+| Pow(x, n) (`n == 0` guard & single `half` call) | 2027-01-01 | 2027-01-04 | 3 days | Re-verify `n == 0` before `1 / x` & `half * half` in `O(log n)` |

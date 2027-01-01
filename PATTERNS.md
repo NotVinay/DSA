@@ -49,6 +49,8 @@ A living revision sheet of every interview pattern covered in mentorship — **S
 | Fixed-capacity queue/buffer reusing freed slots without shifting (`O(1)` worst-case) | Fixed-Capacity Ring Buffer (`% k`) |
 | Invert a round-robin / card-reveal simulation using both ends of a queue | Reverse Simulation with Deque |
 | Simulate turn-based elimination / round-robin rounds (`popleft` + re-enqueue) | Queue Round-Robin Simulation |
+| Combine multiple smaller recursive subproblems (`fn(n-1) + fn(n-2)`) | Two-Branch Recursion |
+| Halve problem size `n // 2` recursively (`O(log n)` time & stack) | Halving / Divide-and-Conquer Recursion |
 
 ---
 
@@ -1369,6 +1371,60 @@ while r_q and d_q:
     else:
         d_q.append(d + n)
 return "Radiant" if r_q else "Dire"
+```
+
+</details>
+
+---
+
+### 44. Two-Branch Recursion (Subproblem Combination)
+- **Topic:** Basic Recursion
+- **Signal:** Result for `n` is defined directly by combining two smaller subproblems (e.g., `F(n - 1) + F(n - 2)` or tree `left + right`).
+- **Mental Model:** *"Handle the smallest base cases first (`if n <= 1: return n`), then combine recursive calls. Time grows as `O(branches ^ depth)` (`O(2^n)`), while Space stays `O(depth)` (`O(n)`) because one branch finishes and unwinds before the next starts."*
+- **Watch Out:** Never confuse `2^n` (exponential) with `2n` (linear)! Repeated subproblems (like `fib(2)` computed many times) are what Memoization / DP will optimize from `O(2^n) → O(n)`.
+- **Problems Solved:**
+  - *Fibonacci Number* (LeetCode 509 — Easy)
+- **Similar Problems:**
+  - *Climbing Stairs* (LeetCode 70 — exact same recurrence!)
+  - *Min Cost Climbing Stairs* (LeetCode 746)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+def fib(n: int) -> int:
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)   # O(2^n) time, O(n) stack space
+```
+
+</details>
+
+---
+
+### 45. Halving / Divide-and-Conquer Recursion (`O(log n)`)
+- **Topic:** Basic Recursion
+- **Signal:** Repeatedly dividing `n` by `2` (power checks, fast exponentiation, recursive binary search).
+- **Mental Model:** *"Guard `n <= 0` (and negative values) FIRST before checking `n == 1` or `n % 2`. Shrink `n` via `n // 2` (never `/` float division!) and **save** the sub-result in a variable if used twice so you stay at `O(log n)` time and `O(log n)` stack space."*
+- **Watch Out:** Missing `n <= 0` causes infinite recursion on `n = 0` (`0 % 2 == 0` forever!). Always test `0`, `1`, `2`, and negatives.
+- **Problems Solved:**
+  - *Power of Two* (LeetCode 231 — Easy)
+  - *Pow(x, n)* (LeetCode 50 — Medium) — *check `n == 0` first, compute `pow(x, abs(n))` with `half = ...`, and do `1 / res` at the end to avoid `1 / x` float-precision drift!*
+- **Similar Problems:**
+  - *Power of Three* (LeetCode 326)
+
+<details>
+<summary>Pattern Skeleton (Click to expand)</summary>
+
+```python
+def is_power_of_two(n: int) -> bool:
+    if n <= 0:                      # Guard 0 & negatives BEFORE % 2!
+        return False
+    if n == 1:
+        return True
+    if n % 2 != 0:
+        return False
+    return is_power_of_two(n // 2)  # Integer division //, not /
 ```
 
 </details>

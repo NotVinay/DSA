@@ -16,6 +16,7 @@ A complete, growing reference of every Data Structure & Algorithm topic covered 
 11. [Linked List](#11-linked-list)
 12. [Stack](#12-stack)
 13. [Queue & Deque](#13-queue--deque)
+14. [Basic Recursion](#14-basic-recursion)
 
 ---
 
@@ -861,5 +862,65 @@ class FastQueue {
   enqueue(x) { this.items.push(x); }
   dequeue() { return this.head < this.items.length ? this.items[this.head++] : undefined; }
   size() { return this.items.length - this.head; }
+}
+```
+
+---
+
+## 14. Basic Recursion
+
+### What & Why
+**Recursion** is a function solving a problem by calling itself on a **smaller** input until it reaches a tiny case it already knows the answer to (**Base Case**).
+Think of opening Russian nesting dolls: you open each doll until you reach the smallest solid doll (base case), then pass the answer back up as you close them!
+
+### The 3 Golden Rules of Recursion
+1. **Base Case First:** What is the smallest/simplest input whose answer is known immediately (`n == 0`, `n <= 1`, `left >= right`, `head is None`)?
+2. **Progress Toward Base Case:** Every recursive call **must** shrink the input (`n - 1`, `n // 2`, `left + 1`, `head.next`).
+3. **Leap of Faith:** Trust that calling `fn(smaller)` already returns the correct answer for the subproblem; focus only on combining it with the current step!
+
+### Time & Space Complexity
+- **Time:** `(number of recursive calls) × (work per call)`.
+- **Space (Call Stack!):** Every active recursive call stays paused on the **call stack** until it returns → **`O(max_recursion_depth)`** extra space!
+  - Shrinking `n → n - 1`: `O(n)` stack space.
+  - Halving `n → n // 2`: `O(log n)` stack space.
+
+### When to Use
+- Problems naturally defined in terms of smaller copies of themselves: math/powers, divide-and-conquer, Linked Lists/Trees, Backtracking, and Top-Down DP.
+
+### Common Mistakes
+1. **Missing or unreachable Base Case:** Infinite recursion → `RecursionError: maximum recursion depth exceeded` (Python defaults to ~1,000 stack frames!).
+2. **Forgetting `return` before a recursive call:** Writing `fn(n - 1)` instead of `return fn(n - 1)` silently returns `None`!
+3. **Calling recursion `O(1)` space:** Always count the `O(depth)` call stack.
+4. **Calling the same recursive subproblem twice** (`fn(n // 2) * fn(n // 2)` instead of `half = fn(n // 2); half * half`) → explodes `O(log n)` into `O(n)`!
+
+### Coding Examples
+**Python 3**
+```python
+# 1. Linear Recursion (O(n) time, O(n) call-stack space)
+def sum_from(nums: list[int], i: int) -> int:
+    if i == len(nums):                 # Base case
+        return 0
+    return nums[i] + sum_from(nums, i + 1)
+
+# 2. Index-Based Palindrome Check (O(n) time, O(n) stack; avoids O(n²) s[1:-1] slicing!)
+def is_pal(s: str, l: int, r: int) -> bool:
+    if l >= r:                         # Base case: 0 or 1 char left
+        return True
+    if s[l] != s[r]:
+        return False
+    return is_pal(s, l + 1, r - 1)     # Must include `return`!
+```
+
+**JavaScript**
+```javascript
+function sumFrom(nums, i = 0) {
+  if (i === nums.length) return 0;
+  return nums[i] + sumFrom(nums, i + 1);
+}
+
+function isPal(s, l = 0, r = s.length - 1) {
+  if (l >= r) return true;
+  if (s[l] !== s[r]) return false;
+  return isPal(s, l + 1, r - 1);
 }
 ```
